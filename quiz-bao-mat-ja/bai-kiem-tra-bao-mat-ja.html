@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情報セキュリティ意識調査テスト | Torilab</title>
+<style>
+:root{--lime:#ccff66;--lime-d:#b4e64d;--ink:#0b0d0a;--ink2:#161a14;--bg:#e9ecea;--card:#fff;--mut:#6b736b;--line:#e2e6e2;--ok:#1f9d55;--bad:#e5484d;--warn:#f5a524;--r:20px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Noto Sans JP","Yu Gothic UI","Meiryo","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:24px;font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.shell{max-width:1240px;margin:0 auto;background:#f6f7f6;border-radius:32px;padding:16px;display:grid;grid-template-columns:280px 1fr;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.side{background:var(--card);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:20px;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.logo .mark{background:#000;border-radius:12px;padding:5px 7px;display:grid;place-items:center}.logo .mark img{width:38px;height:auto;display:block}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.timer{background:var(--ink);color:#fff;border-radius:16px;padding:16px;background:radial-gradient(120% 120% at 100% 0,#2c3d12 0,var(--ink) 60%)}
+.timer b{display:block;font-size:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--lime)}
+.timer.low b{color:#ff8a8a}
+.timer small{color:#b8c0b4;font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{aspect-ratio:1;border-radius:12px;background:#f1f3f1;font-weight:700;font-size:15px;border:2px solid transparent}
+.grid button.ans{background:var(--ink);color:var(--lime)}
+.grid button.lock{opacity:.4;cursor:not-allowed}
+.grid button.flag{border-color:var(--warn)}
+.grid button.cur{border-color:var(--lime-d);box-shadow:0 0 0 3px var(--lime)}
+.grid button.ok{background:var(--ok);color:#fff}.grid button.no{background:var(--bad);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#f1f3f1;vertical-align:-1px}
+.legend .a::before{background:var(--ink)}.legend .f::before{background:#fff;border:2px solid var(--warn)}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.top{background:var(--card);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.card{background:var(--card);border-radius:var(--r);padding:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 26px;font-size:18px;font-weight:700;border:2px solid var(--ink);min-height:48px}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#26301f}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn.lime:hover{background:var(--lime-d)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost:hover{background:#eef0ee}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border-radius:.15em}
+h2{font-size:22px;letter-spacing:-.02em;line-height:1.3}
+.hero{background:var(--lime);display:grid;gap:28px}
+.hero p{font-size:18px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;border-radius:16px;padding:16px}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em}
+.stat span{font-size:14px;color:var(--mut)}
+.sections{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sections div{background:var(--ink);color:#fff;border-radius:16px;padding:16px}
+.sections b{display:block;color:var(--lime);font-size:22px}
+.sections span{font-size:14px;color:#cfd6cb}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tag{font-size:13px;font-weight:700;background:#eef0ee;border-radius:99px;padding:4px 12px}
+.tag.multi{background:var(--lime)}
+.q{font-size:clamp(20px,2.4vw,26px);line-height:1.35;letter-spacing:-.02em;font-weight:700;margin-bottom:24px}
+.opts{display:grid;gap:12px;border:0;padding:0}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#f6f7f6;border:2px solid var(--line);border-radius:16px;padding:16px 18px;transition:.15s}
+.opt:hover{border-color:var(--ink)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:10px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.multi .k{border-radius:8px}
+.opt[aria-checked=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt[aria-checked=true] .k{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.opt.right{border-color:var(--ok);background:#eaf8ef;color:var(--ink)}.opt.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fdeeee;color:var(--ink)}.opt.wrong .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+.nav .l{display:flex;gap:12px;flex-wrap:wrap}
+.result{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.ring{--p:0;width:200px;height:200px;border-radius:50%;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring div{width:156px;height:156px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ring b{font-size:44px;letter-spacing:-.04em;line-height:1;display:block}.ring span{font-size:14px;line-height:1.2;color:var(--mut);display:block}
+.verdict{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:6px 14px;border-radius:99px;margin-bottom:10px}
+.verdict.pass{background:var(--lime)}.verdict.fail{background:#fdeeee;color:var(--bad)}
+.secbars{display:grid;gap:14px;margin-top:8px}
+.secbars .row{display:grid;grid-template-columns:260px 1fr 56px;gap:12px;align-items:center;font-size:15px}
+.secbars .row b{text-align:right}
+.rv{border:2px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.rv.ok{border-left:8px solid var(--ok)}.rv.no{border-left:8px solid var(--bad)}
+.rv h3{font-size:18px;line-height:1.35;margin-bottom:12px}
+.expl{background:#f6f7f6;border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.expl small{color:var(--mut)}
+.filters{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.filters button{border:2px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tier td,.tier th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tier tr.me{background:var(--lime);font-weight:700}
+dialog{border:0;border-radius:var(--r);padding:32px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3);margin:auto;position:fixed;inset:0;text-align:center}
+dialog h2{font-size:24px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:10px 0 22px}
+dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hide{display:none!important}
+.note{font-size:14px;color:var(--mut)}
+
+.track{background:radial-gradient(120% 140% at 100% 0,#2c3d12 0,var(--ink) 55%);color:#fff;border-radius:var(--r);padding:14px 20px 0;overflow:hidden}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#d5dcd1;min-height:32px}
+.hud b{color:var(--lime)}
+.hud button{border:2px solid var(--lime);color:var(--lime);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.hud button:hover{background:var(--lime);color:var(--ink)}
+.sky{position:relative;height:190px;margin:0 -20px;overflow:hidden}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:30px;height:2px;background:rgba(204,255,102,.4)}
+#world{position:absolute;left:0;top:0;height:100%;width:5200px}
+.ob{position:absolute;bottom:30px;width:60px;height:70px;transition:opacity .3s}
+.ob svg{width:60px;height:70px;display:block}
+.ob .num{position:absolute;top:100%;left:0;right:0;margin-top:5px;text-align:center;font-size:13px;color:#9aa596}
+.ob .mk{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-weight:800;font-size:16px;opacity:0;transform:translateY(6px);transition:.25s}
+.ob.ok{opacity:.45}.ob.ok .mk{opacity:1;transform:none;color:var(--lime)}
+.ob.bad .mk{opacity:1;transform:none;color:#ff6b6b}
+.ob.bad svg{filter:drop-shadow(0 0 8px #ff3b4e)}
+.ob.cur svg{filter:drop-shadow(0 0 6px rgba(204,255,102,.55))}
+#bird{position:absolute;left:64px;bottom:36px;width:68px;height:56px;z-index:2}
+#bird .wing{transform-box:fill-box;transform-origin:90% 60%;animation:flap .3s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-24deg) scaleY(.8)}}
+#bird.hop{animation:hop .7s}
+#bird.hop.fast{animation-duration:.38s}
+@keyframes hop{0%{transform:translateY(0)}15%,85%{transform:translateY(-92px)}100%{transform:translateY(0)}}
+#bird.bump{animation:bump .5s}
+@keyframes bump{0%{transform:translateY(0)}30%{transform:translateY(-38px) rotate(-8deg)}55%{transform:translateY(-22px) rotate(14deg)}100%{transform:translateY(0) rotate(0)}}
+.feather{position:absolute;left:84px;bottom:62px;width:14px;height:6px;border-radius:50%;background:var(--lime);z-index:3;animation:fall .9s forwards}
+@keyframes fall{to{transform:translate(-40px,90px) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#bird,#bird .wing,.feather{animation:none!important}#world{transition:none!important}}
+.namebox{display:grid;gap:8px;flex:1 1 340px;max-width:460px;min-width:260px}
+.namebox select{font:inherit;font-size:18px;font-weight:700;padding:14px 18px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+.namebox input{font:inherit;font-size:18px;font-weight:700;padding:14px 18px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+.namebox input::placeholder{color:#6d7a5d;font-weight:500}
+.startrow{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.lb td.r,.lb th.r{text-align:right}
+.lb .rk{width:56px;font-weight:800}
+.lb tr.top1 td{background:#f4ffd6}
+.lb .medal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--lime);font-weight:800;font-size:14px}
+.lb tr.me td{background:var(--lime);font-weight:700}
+.lb td.dp{color:var(--mut);font-size:14px}.lbtabs{margin:12px 0 4px}
+.lbhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.linkbtn{font-size:14px;color:var(--mut);text-decoration:underline;padding:6px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.bd{border:2px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;position:relative}
+.bd svg{width:72px;height:72px;display:block;margin:0 auto 8px}
+.bd b{display:block;font-size:16px}.bd span{font-size:14px;color:var(--mut)}
+.bd.off svg{filter:grayscale(1);opacity:.3}.bd.on{border-color:var(--ink);background:#f4ffd6}
+.bd .new{position:absolute;top:8px;right:8px;background:var(--lime);border-radius:99px;font-size:12px;font-weight:800;padding:2px 10px;color:var(--ink)}
+.xpbox{background:var(--ink);color:#fff;border-radius:16px;padding:20px;margin-top:12px;background:radial-gradient(120% 140% at 100% 0,#2c3d12 0,var(--ink) 60%)}
+.xpbox .big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--lime);line-height:1}
+.xpbox .bar{background:rgba(255,255,255,.18);margin:12px 0 8px}.xpbox .bar i{background:var(--lime)}
+.xpbox small{color:#cfd6cb;font-size:14px}
+.xprow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cp{position:absolute;bottom:104px;width:60px;height:42px}.cp svg{width:36px;height:42px;display:block;margin:0 auto}
+.cp .cpl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:var(--lime);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){body{padding:10px}.badges{grid-template-columns:repeat(2,1fr)}.shell{grid-template-columns:1fr;border-radius:24px;padding:10px}.side{position:sticky;top:8px;z-index:20;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;max-height:none}.side .gridwrap,.side .legend,.side #seqnote{display:none}.side .logo{font-size:20px}.side .logo .mark img{width:30px}.side .timer{padding:8px 14px;flex:0 0 auto}.side .timer b{font-size:24px}.side .timer small{display:none}.side>div:nth-of-type(2){flex:1 1 120px;min-width:120px}.stats,.sections{grid-template-columns:repeat(2,1fr)}.result{grid-template-columns:1fr;justify-items:center;text-align:center}.secbars .row{grid-template-columns:1fr 56px}.secbars .row .bar{grid-column:1/-1;grid-row:2}.card{padding:20px}}
+@media print{body{padding:0;background:#fff}.side,.top,.nav,.filters,.noprint,.track{display:none!important}.shell{display:block;box-shadow:none;background:#fff;padding:0}.card{padding:0}.rv{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="side" id="side">
+  <div class="logo"><span class="mark"><img alt="" src="data:image/png;base64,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"></span>Torilab</div>
+  <div class="timer" id="timer"><small>残り時間</small><b id="clock">30:00</b></div>
+  <div><div class="lbl" style="margin-bottom:8px">進捗 <span id="prog"></span></div><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+  <div class="gridwrap"><div class="lbl" style="margin-bottom:10px">問題一覧</div><div class="grid" id="grid"></div></div>
+  <div class="legend" id="legend"><span class="a">回答済み</span><span class="f">見直し用マーク</span></div>
+  <p class="note" id="seqnote">問1から順に解答します。「次へ」を押すと次の問題が開きます。前の問題に戻って修正できます。</p>
+ </aside>
+ <main class="main">
+  <header class="top"><span class="pill" id="pill">Security Awareness</span><span class="note" id="topnote">ISO/IEC 27001 · 27002:2022</span></header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="o-A" viewBox="0 0 60 70"><rect x="6" y="4" width="48" height="32" rx="6" fill="#fff"/><path d="M8 9l22 15L52 9" fill="none" stroke="#0b0d0a" stroke-width="3" stroke-linejoin="round"/><path d="M30 36v20a9 9 0 1 0 9-9" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="o-B" viewBox="0 0 60 70"><g stroke="#ff5d73" stroke-width="4" stroke-linecap="round"><path d="M13 36L3 29M12 46H2M14 57L5 65M47 36l10-7M48 46h10M46 57l9 8M24 12l-5-8M36 12l5-8"/></g><ellipse cx="30" cy="46" rx="18" ry="20" fill="#ff5d73"/><circle cx="30" cy="22" r="11" fill="#ff5d73"/><circle cx="26" cy="20" r="3" fill="#fff"/><circle cx="35" cy="20" r="3" fill="#fff"/><circle cx="26" cy="20" r="1.2" fill="#0b0d0a"/><circle cx="35" cy="20" r="1.2" fill="#0b0d0a"/></symbol>
+<symbol id="o-C" viewBox="0 0 60 70"><path d="M15 34V20a12 12 0 0 1 23-5" fill="none" stroke="#ffb84d" stroke-width="6" stroke-linecap="round"/><rect x="7" y="34" width="46" height="34" rx="7" fill="#ffb84d"/><circle cx="30" cy="48" r="5" fill="#0b0d0a"/><rect x="28" y="50" width="4" height="10" rx="2" fill="#0b0d0a"/></symbol>
+<symbol id="o-D" viewBox="0 0 60 70"><rect x="17" y="16" width="26" height="52" rx="5" fill="#8fd3ff"/><rect x="21" y="2" width="18" height="16" rx="2" fill="#fff"/><rect x="25" y="6" width="3.500" height="5" fill="#0b0d0a"/><rect x="32" y="6" width="3.500" height="5" fill="#0b0d0a"/><rect x="24" y="30" width="12" height="16" rx="3" fill="#0b0d0a" opacity=".25"/></symbol>
+<symbol id="b-A" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0b0d0a" stroke="#ccff66" stroke-width="4"/><path d="M13 32c6-10 12-14 19-14s13 4 19 14c-6 10-12 14-19 14S19 42 13 32Z" fill="none" stroke="#ccff66" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="6.500" fill="#ccff66"/></symbol>
+<symbol id="b-B" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0b0d0a" stroke="#ccff66" stroke-width="4"/><rect x="21" y="30" width="22" height="17" rx="3" fill="#ccff66"/><path d="M25 30v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#ccff66" stroke-width="4"/></symbol>
+<symbol id="b-C" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0b0d0a" stroke="#ccff66" stroke-width="4"/><path d="M32 13l14 5v12c0 9-6 15-14 19-8-4-14-10-14-19V18Z" fill="#ccff66"/><path d="M25 31l5 5 9-10" fill="none" stroke="#0b0d0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="b-D" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#0b0d0a" stroke="#ccff66" stroke-width="4"/><rect x="21" y="15" width="22" height="34" rx="3" fill="none" stroke="#ccff66" stroke-width="4"/><circle cx="37" cy="33" r="2.500" fill="#ccff66"/></symbol>
+<symbol id="o-F" viewBox="0 0 60 70"><rect x="14" y="4" width="4" height="64" rx="2" fill="#fff"/><path d="M18 6h34l-10 12 10 12H18Z" fill="#ccff66"/></symbol>
+</defs></svg>
+<div class="track hide" id="track"><div class="hud"><span id="tk-l"></span><span><span id="tk-r"></span> <button id="tk-btn" class="hide"></button></span></div>
+<div class="sky" aria-hidden="true"><div id="world"></div>
+<svg id="bird" viewBox="0 0 56 46"><path d="M2 20l9 4-3 5Z" fill="#ccff66"/><path d="M6 28C6 16 15 8 27 8c9 0 15 5 18 11l10 4-10 4c-1 10-10 17-22 17C14 44 6 38 6 28Z" fill="#ccff66"/><circle cx="38" cy="19" r="2.600" fill="#0b0d0a"/><path class="wing" d="M12 27c6-8 15-8 21-2-4 8-14 10-21 2Z" fill="#0b0d0a"/></svg></div></div>
+<section id="view"></section>
+ </main>
+</div>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp"></p><div class="row"><button class="btn ghost" id="dno"></button><button class="btn pri" id="dyes"></button></div></dialog>
+<script>
+const QUESTIONS=[{"n": 1, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "「IT Helpdesk」から、パスワードの有効期限が近いため2時間以内にリンクをクリックして更新するよう求めるメールが届きました。表示名は社内のメールと同じですが、送信元アドレスは it-helpdesk@torilab-support.co で、リンク先はIPアドレスになっています。どうすべきですか。", "multi": false, "opts": [["A", "期限に間に合うよう、リンクをクリックしてすぐにパスワードを変更する"], ["B", "メールに返信し、本当にIT部門が送ったものか確認する"], ["C", "リンクはクリックせず、社内のIT Helpdesk／Security Alert窓口にメールを報告する"], ["D", "メールを削除し、誰にも報告しない"]], "a": ["C"], "e": "ドメインの相違やIPアドレスを指すリンクはなりすましの特徴である。報告せずにメールを削除すると、会社全体を狙った攻撃キャンペーンをIT部門が遮断できなくなる。", "iso": "6.3, 6.8"}, {"n": 2, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "フィッシングメールの可能性を示す特徴はどれですか。", "multi": true, "opts": [["A", "送信元ドメインが、自社又は取引先の本物のドメインに似ているが異なる"], ["B", "リンクにIPアドレス又は短縮URLサービスが使われている"], ["C", "本文がすぐの対応を急かし、アカウントのロックや不利益をほのめかしている"], ["D", "見知らぬ送信者からのZIP形式・ISO形式又はマクロ付きの添付ファイルがある"], ["E", "メールに会社のロゴと署名が完全に入っている"], ["F", "リンクが https:// で始まっている"]], "a": ["A", "B", "C", "D"], "e": "ロゴ、署名および https:// はいずれも容易に偽装できる。https は通信が暗号化されていることを示すにすぎず、サイトが本物であることを示すものではない。", "iso": "6.3, 8.23"}, {"n": 3, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "経理担当者のもとに、表示名が社長のメールが届き、新規取引先へ17時までに5億ドンを至急送金するよう指示し、「会議中なので電話はしないように」と書かれていました。正しい対応はどれですか。", "multi": false, "opts": [["A", "社長からの至急の依頼なので、すぐに送金する"], ["B", "メールに返信し、社長に改めて確認を求める"], ["C", "取引を止め、既知の社内電話番号で社長に電話して確認したうえで、IT／情報セキュリティ担当部門にメールの調査を依頼する"], ["D", "業務に支障が出ないよう、先に半額だけ送金する"]], "a": ["C"], "e": "事前に把握している独立した経路で確認する。メールへの返信はなりすまし犯とやり取りするだけである。「電話はしないように」は確認の経路を断つ手口である。", "iso": "6.3, 5.14"}, {"n": 4, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "取引のある仕入先から、振込先口座の変更を知らせるメールが、PDFの請求書と新しい連絡先電話番号を添えて届きました。行うべきことはどれですか。", "multi": true, "opts": [["A", "新しい口座への支払いを一時保留する"], ["B", "メールに記載された番号ではなく、台帳に登録済みの電話番号で仕入先に電話する"], ["C", "早く確認するため、メールに記載された新しい電話番号に電話する"], ["D", "メールをIT／情報セキュリティ担当部門に転送して調査を依頼する"], ["E", "同じメールに返信し、仕入先に改めて確認してもらう"]], "a": ["A", "B", "D"], "e": "偽メールに記載された電話番号も攻撃者のものである可能性がある。信頼できるのは仕入先台帳に登録済みの番号のみである。", "iso": "5.14, 5.19"}, {"n": 5, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "IT部門の社員を名乗る人物から電話があり、システムを同期中なので、たった今スマートフォンに届いたOTPを読み上げてほしいと頼まれました。どうすべきですか。", "multi": false, "opts": [["A", "相手が自分の名前と部署を知っているので、OTPを読み上げる"], ["B", "誰に対してもOTPは伝えず、電話を切って正式な窓口からIT部門に報告する"], ["C", "相手を確かめるため、最初の3桁だけを読み上げる"], ["D", "電話で読み上げる代わりに、OTPをメッセージで送る"]], "a": ["B"], "e": "IT部門が利用者のOTPを必要とすることはない。OTPを教えることは第二の防御層を明け渡すことに等しい。", "iso": "5.17, 6.3"}, {"n": 6, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "非常に自然な文章で誤字もなく、プロジェクト名とチームリーダーの名前も正しく書かれたメールが届き、見知らぬリンクから「顧客要件の更新」資料を開くよう求めています。正しい認識はどれですか。", "multi": false, "opts": [["A", "プロジェクト名が正しく誤字もないメールは安全である"], ["B", "攻撃者はAIを使って非常に説得力のあるパーソナライズされたメールを作成できるため、送信者、リンクおよび依頼内容の妥当性を確認する必要がある"], ["C", "警戒が必要なのは英語のメールだけである"], ["D", "会社の迷惑メールフィルターがフィッシングメールをすべて遮断している"]], "a": ["B"], "e": "AIによってフィッシングメールはパーソナライズされ、誤字もなくなったため、文章の質の高さはもはや安全の目安にならない。", "iso": "6.3, 5.7"}, {"n": 7, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "次のログイン方法のうち、本当に多要素認証（MFA）にあたるものはどれですか。", "multi": true, "opts": [["A", "パスワード＋スマートフォンの認証アプリによるOTP"], ["B", "パスワード＋秘密の質問"], ["C", "ICカード＋PINコード"], ["D", "パスワード＋PINコード"], ["E", "ハードウェアセキュリティキー（FIDO2）＋キー上での指紋認証"]], "a": ["A", "C", "E"], "e": "MFAには異なる2種類の要素（知識・所持・生体）が必要である。BとDはいずれも「知識」の要素を2つ組み合わせたものにすぎない。", "iso": "8.5"}, {"n": 8, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "会社のパスワード方針では、アカウント種別ごとに異なるパスワードの最低文字数が定められています。正しい記述はどれですか。", "multi": false, "opts": [["A", "大文字と数字を含めば、どのアカウントも8文字で十分である"], ["B", "管理者アカウントや特権アカウントは一般ユーザーのアカウントより長いパスワードを使わなければならず、システム間でパスワードを使い回してはならない"], ["C", "MFAを有効にしていれば、一つの強力なパスワードを複数のシステムで共用してよい"], ["D", "ファイルにパスワードを設定していれば、端末上のExcelファイルにパスワードを保存してよい"]], "a": ["B"], "e": "特権アカウントは漏えい時の被害が大きいため、より厳しい要件が課される。パスワードを使い回すと、1回の漏えいが複数の漏えいにつながる。", "iso": "5.17, 8.2"}, {"n": 9, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "パソコンのマウスポインターが勝手に動き、ブラウザが見知らぬページを勝手に開きました。最初にとるべき正しい行動はどれですか。", "multi": false, "opts": [["A", "接続を断つため、すぐにパソコンの電源を切る"], ["B", "ウイルス対策ソフトを実行し、そのまま作業を続ける"], ["C", "ネットワークから切り離し（LANケーブルを抜く、Wi-Fiを切る）、電源は入れたままにして、すぐにIT部門に報告する"], ["D", "現象が続くか確かめるため、パソコンを再起動する"]], "a": ["C"], "e": "ネットワークを切り離すことで攻撃者による遠隔操作の継続を防ぎ、電源を入れたままにすることでIT部門が調査できる状態を保つ。", "iso": "5.25, 5.26, 6.8"}, {"n": 10, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "パソコンへの侵入が疑われるとき、電源を切るべきでないのはなぜですか。", "multi": false, "opts": [["A", "IT部門を待つ間も作業を続けられるようにするため"], ["B", "RAM上のデータ（実行中のプロセス、通信、マルウェアの痕跡）を調査のために保全するため"], ["C", "突然電源を切るとハードディスクが故障するため"], ["D", "パソコンの電源が入っている間にマルウェアが自動的に削除されるため"]], "a": ["B"], "e": "電源を切るとRAMの内容が消去される。RAMには、端末の電源が入っている間しか存在しないプロセス、通信およびマルウェアの痕跡が含まれている。", "iso": "5.28"}, {"n": 11, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "カフェで作業中に会社のVPNがつながらず、急いでERPシステムにアクセスする必要があります。適切な対応はどれですか。", "multi": true, "opts": [["A", "パスワードが設定されているので、店のWi-Fiを使う"], ["B", "4G回線又は個人のテザリングに切り替えてから、VPNに再接続する"], ["C", "チケットを起票し、VPNの不具合についてIT部門に支援を依頼する"], ["D", "早くアクセスするため、一時的にVPNを切る"], ["E", "安全な接続が確保できたときにのみ社内システムにアクセスする"]], "a": ["B", "C", "E"], "e": "パスワード付きの公衆Wi-Fiでも見知らぬ人と共用している。VPNを切ることは、通信を守る唯一の防御層を外すことである。", "iso": "6.7, 8.20"}, {"n": 12, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "会社のメールとチャットアプリを入れたスマートフォンを紛失したことに気づきました。どうすべきですか。", "multi": false, "opts": [["A", "見つかるかどうか1〜2日様子を見てから報告する"], ["B", "パソコンからメールのパスワードを変更するだけで十分である"], ["C", "すぐにIT部門と直属の上司に報告し、ログインセッションの失効、アカウントの遠隔ロックおよびパスワードの変更を行ってもらう"], ["D", "紛失した電話番号にメッセージを送り、拾った人に返却を頼む"]], "a": ["C"], "e": "セッションの失効と遠隔ロックが早いほど、端末を拾った者がアカウントを使える時間を短くできる。", "iso": "8.1, 6.8"}, {"n": 13, "sec": "C", "secName": "データの分類・共有・保護", "q": "「機密」（Confidential）に分類されるファイルを、メールで取引先に送る必要があります（方針上は認められています）。社内規程に沿った正しい方法はどれですか。", "multi": false, "opts": [["A", "ファイルを暗号化し、復号パスワードを同じメールの本文に記載する"], ["B", "ファイルを暗号化してメールで送り、復号パスワードは別の独立した経路（電話、メッセージ）で伝える"], ["C", "会社のメールは保護されているので、暗号化せずにファイルを送る"], ["D", "個人のGoogle Driveにファイルをアップロードし、公開リンクを送る"]], "a": ["B"], "e": "パスワードがメールと同じ経路で送られると、メールを読める者は誰でもファイルを開ける。独立した経路を使うことで両者を分離できる。", "iso": "5.12, 5.14"}, {"n": 14, "sec": "C", "secName": "データの分類・共有・保護", "q": "「制限」（Restricted）に分類されるデータについて、認められているやり取りの方法はどれですか。", "multi": true, "opts": [["A", "ファイルを暗号化していればメールで送る"], ["B", "SFTP又は会社が承認したファイル転送手段で送る"], ["C", "アクセス権限を設定した社内ストレージに置き、必要な人だけに権限を付与する"], ["D", "個人のGoogle Drive又はDropboxにアップロードする"], ["E", "早く届くよう、個人のZaloやTelegramで送る"], ["F", "持ち出すために個人のUSBメモリにコピーする"]], "a": ["B", "C"], "e": "「制限」のデータは、暗号化していてもメールでは送らず、個人の手段にも置かない。承認された手段のみを使う。", "iso": "5.12, 5.13, 5.14"}, {"n": 15, "sec": "C", "secName": "データの分類・共有・保護", "q": "QAチームが試験用に本物に近いデータを必要としていますが、顧客テーブルには国民身分証（CCCD）番号と電話番号が含まれています。適切な方法はどれですか。", "multi": true, "opts": [["A", "テスト環境に移す前に、機微な項目をマスキングする"], ["B", "本番（production）データをそのままテスト環境にコピーする"], ["C", "国民身分証番号と電話番号を仮名化又はトークン化する"], ["D", "ツールで生成した合成データ（synthetic data）を使う"], ["E", "テスト用データベースにパスワードを設定するだけでよい"], ["F", "テストデータにアクセスできる者を限定し、不要になったら削除する"]], "a": ["A", "C", "D", "F"], "e": "これらの方法はテスト環境における実在の個人データを減らす。パスワードの設定だけでは個人データの保護として不十分である。", "iso": "8.11, 8.33, 5.34"}, {"n": 16, "sec": "C", "secName": "データの分類・共有・保護", "q": "不具合のスクリーンショットや録画を不具合管理ツールに投稿する前に、何をすべきですか。", "multi": true, "opts": [["A", "画像に写っている顧客データ、トークン、パスワード又は機微なプロジェクト情報を隠す"], ["B", "不具合管理ツール上で誰がそのプロジェクトの閲覧権限を持っているか確認する"], ["C", "社内ツールなので、そのまま投稿する"], ["D", "実データではなく、ダミーのテストデータで不具合を再現することを優先する"], ["E", "早く見てもらうため、個人のメッセージで同僚に録画を先に送る"]], "a": ["A", "B", "D"], "e": "不具合のスクリーンショットや録画は、誰も気づかないうちに顧客データを露出させることが多い。社内ツールであっても、プロジェクト外の者や第三者がアクセスできる場合がある。", "iso": "8.11, 8.12"}, {"n": 17, "sec": "C", "secName": "データの分類・共有・保護", "q": "ある開発者が、APIキーを含む設定ファイルを、多くの人がアクセスできる社内のソースコードリポジトリにプッシュしてしまったことに気づきました。どうすべきですか。", "multi": false, "opts": [["A", "誰にも報告せず、新しいコミットでこっそりファイルを削除する"], ["B", "すぐにチームリーダーとIT部門に報告し、キーの失効と再発行を行い、リポジトリの履歴を処理する"], ["C", "誰かがそのキーを使うかどうか様子を見てから対応する"], ["D", "他の人に見つかりにくいよう、設定ファイルの名前を変更する"]], "a": ["B"], "e": "露出したキーは漏えいしたものとみなし、失効させなければならない。新しいコミットで削除しても、キーは履歴に残る。早期の報告はノーブレイム（責任を追及しない）の原則に基づいて処理される。", "iso": "8.4, 6.8, 8.28"}, {"n": 18, "sec": "C", "secName": "データの分類・共有・保護", "q": "顧客のサンプルデータを含む不具合のあるコードの分析を、AIチャットボットに手伝ってもらいたいと考えています。正しい方法はどれですか。", "multi": false, "opts": [["A", "顧客名を削除していれば、公開のAIチャットボットに貼り付ける"], ["B", "会社が承認したリストにあるAIツールだけを使い、公開ツールにはソースコード、顧客データおよび社内データを入力しない。必要な場合はダミーデータを使う"], ["C", "AIチャットボットは内容を保存しないので、使ってよい"], ["D", "個人の有料アカウントでログインしていれば、使ってよい"]], "a": ["B"], "e": "公開のAIツールに入力したデータは、会社の管理が及ばない場所に保存される可能性がある。顧客名を削除しても匿名化されたとは限らない。", "iso": "5.10, 5.14, 5.34"}, {"n": 19, "sec": "C", "secName": "データの分類・共有・保護", "q": "ある顧客から電話があり、システムから自分の個人データをすべて削除するよう求められました。受け付けた従業員はどうすべきですか。", "multi": false, "opts": [["A", "顧客の要望に応えるため、自分ですぐにデータを削除する"], ["B", "データはすでに会社のものなので、断る"], ["C", "依頼内容を記録し、自分では約束も削除もせず、法務／個人データ保護の担当窓口とIT部門に回して手順どおりに処理してもらう"], ["D", "当日中に削除すると顧客に約束し、後でIT部門に連絡する"]], "a": ["C"], "e": "データの削除請求権には条件と例外がある。判断し、法定期限内に回答できるのは権限を持つ部門のみである。", "iso": "5.34"}, {"n": 20, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "「制限」に分類される書類が、印刷ミスのままプリンターに置き忘れられているのを見つけました。正しい対応はどれですか。", "multi": false, "opts": [["A", "丸めてプリンター横のごみ箱に捨てる"], ["B", "印刷した人が取りに戻るまで、そのままにしておく"], ["C", "書類を回収し、印刷した本人に返すか、規程に従ってシュレッダーにかける"], ["D", "誰の書類か尋ねるため、写真を撮って全体のグループチャットに投稿する"]], "a": ["C"], "e": "丸めて一般ごみに捨てた書類は読み取られうる。写真を撮ってグループに送ると、さらにもう一度漏えいが生じる。", "iso": "7.7, 7.14"}, {"n": 21, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "顔見知りの同僚が入退室カードを忘れ、あなたの後についてオフィスのドアを通らせてほしいと頼んできました。どうすべきですか。", "multi": false, "opts": [["A", "顔見知りなので一緒に通す"], ["B", "自分のカードを貸して、同僚自身にかざしてもらう"], ["C", "丁寧に断り、受付又は警備員のところで仮カードを登録するよう案内する"], ["D", "後ろに続く全員のためにドアを開けておく"]], "a": ["C"], "e": "共連れ（テールゲーティング）は、相手が顔見知りであっても入退室管理システムを無効にする。", "iso": "7.2"}, {"n": 22, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "応接エリアで「Q3賞与」とラベルが貼られたUSBメモリを拾いました。どうすべきですか。", "multi": false, "opts": [["A", "持ち主を確かめて返すため、自分のパソコンに挿す"], ["B", "安全のため、QAチームのテスト用端末に挿す"], ["C", "どの端末にも挿さず、IT部門に引き渡して調べてもらう"], ["D", "受付の遺失物入れに入れる"]], "a": ["C"], "e": "放置されたUSBメモリはよくある囮である。テスト用端末も社内ネットワークにつながっている。調査はIT部門が隔離された端末で行う。", "iso": "7.10, 8.7"}, {"n": 23, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "水を取りに行くため、5分間席を離れます。すべきことはどれですか。", "multi": false, "opts": [["A", "オフィスには入退室管理があるので、何もしなくてよい"], ["B", "パソコンの画面をロックし（Windows + L又はCtrl + Cmd + Q）、机上の機微な書類をしまう"], ["C", "外付けモニターの電源を切れば十分である"], ["D", "隣の席の同僚に見ていてもらう"]], "a": ["B"], "e": "外付けモニターの電源を切っても作業セッションはロックされない。入退室管理では、すでにオフィス内にいる来訪者や委託業者を防げない。", "iso": "7.7, 8.1"}, {"n": 24, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "同僚のチャットアカウントから、不審な文書共有リンクが届きました。同じチャットアカウントで問い合わせたところ、「ok、開いて」と返信がありました。次にとるべき正しい行動はどれですか。", "multi": false, "opts": [["A", "確認が済んだので、リンクを開く"], ["B", "小さな出来事なので、報告は不要である"], ["C", "チャットアカウントが乗っ取られている可能性があるため、リンクは開かず、別の経路（電話、対面）で確認し、正式な窓口から報告する"], ["D", "IT部門に報告する代わりに、全体のグループチャットに注意喚起を投稿する"]], "a": ["C"], "e": "不審な経路そのものを通じて問い合わせても確認にはならない。「小さな」出来事であっても、より大きな攻撃キャンペーンの一部である可能性があるため報告が必要である。", "iso": "6.8, 5.24"}, {"n": 25, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "フィッシングメールのリンクをうっかりクリックし、会社のパスワードを入力してしまいました。どうすべきですか。", "multi": false, "opts": [["A", "叱責を避けるため、パスワードを変更して誰にも言わない"], ["B", "すぐにIT部門に報告し、ログインセッションの失効、パスワードの変更およびアカウントの調査を行ってもらう。早期の報告は推奨される行動であり、責任を問われることはない"], ["C", "アカウントに異常がないか数日間様子を見る"], ["D", "ブラウザの履歴とそのメールを削除する"]], "a": ["B"], "e": "報告が1分遅れるごとに、攻撃者がパスワードを使える時間が増える。パスワードを変更しても、すでに乗っ取られたセッションは失効しない。", "iso": "6.8, 5.26"}];
+const DURATION=30*60, PASS=20, SECTIONS={A:'詐欺の識別',B:'アカウントと端末',C:'データ',D:'オフィスと報告'};
+const TIERS=[[92,100,'優秀','チームのセキュリティ推進担当（セキュリティチャンピオン）の候補'],[80,88,'合格','全員と同様に毎月の短い復習に参加'],[60,76,'要補強','誤答の多いステージを復習し、14日以内に再受験'],[0,59,'不合格','全モジュールを学習し直し、直属の上司の指導のもとで再受験']];
+const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S; // state
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function newAttempt(name,dept){
+  S={name,dept,id:Date.now(),i:0,left:DURATION,done:false,t:null,
+     qs:QUESTIONS.map(q=>({...q,opts:shuffle(q.opts)})),sel:QUESTIONS.map(()=>[]),flag:QUESTIONS.map(()=>false),started:Date.now()};
+  S.t=setInterval(()=>{S.left--;tick();if(S.left<=0){finish(true)}},1000);
+  $('#side').classList.remove('hide');$('#pill').textContent='受験中';$('#topnote').textContent='受験者：'+name;
+  buildGrid();buildTrack();renderQ();tick();
+}
+
+
+const ENDPOINT='';
+const DEPTS=["ソフトウェア開発", "品質保証", "セキュリティ", "AIエンジニアリング", "プロダクト・プロジェクト部", "総務人事部"];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LBK='torilab-quiz-lb';
+function lbGet(){try{return JSON.parse(localStorage.getItem(LBK)||'[]')}catch(e){return[]}}
+const pkey=r=>(r.name||'').trim().toLowerCase()+'|'+(r.dept||'');
+function persons(rows){const m=new Map();rows.forEach(r=>{const k=pkey(r),b=m.get(k);if(!b)m.set(k,{...r,n:1});else{const n=b.n+1;if(r.s>b.s||(r.s===b.s&&r.t<b.t))m.set(k,{...r,n});else b.n=n}});return[...m.values()].sort((a,b)=>b.s-a.s||a.t-b.t||String(a.id).localeCompare(String(b.id)))}
+function deptStats(ps){const m={};ps.forEach(p=>{const d=m[p.dept]=m[p.dept]||{dept:p.dept||'（未選択）',n:0,sum:0,pass:0};d.n++;d.sum+=p.s;if(p.s>=PASS)d.pass++});return Object.values(m).sort((a,b)=>b.sum/b.n-a.sum/a.n||b.n-a.n)}
+async function boardFetch(){
+  if(!ENDPOINT)return{mode:'local',rows:lbGet()};
+  const r=await fetch(ENDPOINT+(ENDPOINT.includes('?')?'&':'?')+'action=list&_='+Date.now(),{cache:'no-store'});
+  const j=await r.json();if(!j.ok)throw new Error('server');return{mode:'cloud',rows:j.rows||[]};
+}
+function boardPost(e){return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(e)})}
+let BTAB='ca-nhan';
+function boardHTML(b,meKey){
+  const ps=persons(b.rows),meDept=(meKey||'').split('|')[1];
+  if(!ps.length)return'<p class="note" style="margin-top:12px">ランキングにはまだ誰もいません。最初の受験者になりましょう。</p>';
+  const tabs=`<div class="filters lbtabs"><button data-bt="ca-nhan" aria-pressed="${BTAB==='ca-nhan'}">個人（${ps.length}）</button><button data-bt="phong-ban" aria-pressed="${BTAB==='phong-ban'}">部署</button></div>`;
+  let body;
+  if(BTAB==='ca-nhan'){const L=10,top=ps.slice(0,L).map((p,i)=>({p,rank:i+1})),mi=ps.findIndex(p=>pkey(p)===meKey);if(mi>=L)top.push({p:ps[mi],rank:mi+1});
+    body=`<table class="tier lb"><tr><th class="rk">順位</th><th>名前</th><th>部署</th><th class="r">得点</th><th class="r">正答数</th><th class="r">解答時間</th></tr>${top.map(({p,rank})=>{const me=pkey(p)===meKey;return`<tr class="${me?'me':rank===1?'top1':''}"><td class="rk">${rank<=3?`<span class="medal">${rank}</span>`:rank}</td><td>${esc(p.name)}${me?'（あなた）':''}</td><td class="dp">${esc(p.dept||'')}</td><td class="r">${p.s*4}</td><td class="r">${p.s}/25</td><td class="r">${fmt(p.t)}</td></tr>`}).join('')}</table>`;
+  }else{const ds=deptStats(ps);
+    body=`<table class="tier lb"><tr><th class="rk">順位</th><th>部署</th><th class="r">受験者数</th><th class="r">平均点</th><th class="r">合格率</th></tr>${ds.map((d,i)=>`<tr class="${d.dept===meDept?'me':i===0?'top1':''}"><td class="rk">${i<3?`<span class="medal">${i+1}</span>`:i+1}</td><td>${esc(d.dept)}${d.dept===meDept?'（あなたの部署）':''}</td><td class="r">${d.n}</td><td class="r">${(d.sum/d.n*4).toFixed(1)}</td><td class="r">${Math.round(d.pass/d.n*100)}%</td></tr>`).join('')}</table>`}
+  const note=b.mode==='cloud'?'1人1行で、最高得点の受験回を表示します。得点順に並べ、同点の場合は解答時間の短い人が上位になります（順位付けのみに使用し、加点はしません）。部署は平均点順です。':'テストモード：結果はこの端末にのみ保存され、全社のランキングとは連携していません。';
+  return tabs+body+`<p class="note" style="margin-top:8px">${note}</p>`;
+}
+async function renderBoard(meKey){
+  const box=$('#board');if(!box)return;
+  box.innerHTML='<p class="note" style="margin-top:12px">ランキングを読み込み中…</p>';
+  const paint=b=>{const bx=$('#board');if(!bx)return;bx.innerHTML=boardHTML(b,meKey);bx.querySelectorAll('[data-bt]').forEach(x=>x.onclick=()=>{BTAB=x.dataset.bt;paint(b)});
+    const ps=persons(b.rows),mi=ps.findIndex(p=>pkey(p)===meKey),mr=$('#myrank');if(mr)mr.textContent=mi>=0?`${b.mode==='cloud'?'全社で':'この端末で'}${ps.length}人中${mi+1}位`:''};
+  try{paint(await boardFetch())}catch(e){const bx=$('#board');if(bx){bx.innerHTML='<p class="note" style="margin-top:12px">全社ランキングを読み込めませんでした。<button class="linkbtn" id="bretry">再試行</button></p>';$('#bretry').onclick=()=>renderBoard(meKey)}}
+}
+async function publishResult(){
+  const mk=pkey({name:S.name,dept:S.dept});
+  if(!ENDPOINT)return renderBoard(mk);
+  if(!S.sent){
+    const box=$('#board');if(!box)return;
+    box.innerHTML='<p class="note" style="margin-top:12px">ランキングに結果を送信中…</p>';
+    const ans=new Array(25).fill('');S.qs.forEach((q,i)=>{ans[q.n-1]=S.sel[i].slice().sort().join('')});
+    try{await boardPost({id:S.id,name:S.name,dept:S.dept,t:S.spent,ans});
+      for(let k=0;k<6&&!S.sent;k++){await sleep(1300);const b=await boardFetch();if(b.rows.some(r=>String(r.id)===String(S.id)))S.sent=true}}catch(e){}
+    const bx=$('#board');if(!bx)return;
+    if(!S.sent){bx.innerHTML='<p class="note" style="margin-top:12px">全社ランキングに結果を送信できませんでした。ネットワークの問題の可能性があります。<button class="btn ghost" id="bresend" style="margin-left:8px;min-height:36px;padding:6px 16px">再送信</button></p>';$('#bresend').onclick=publishResult;return}
+  }
+  renderBoard(mk);
+}
+
+const PK='torilab-quiz-prog',LV=[[0,'ヒナ鳥'],[150,'若鳥'],[400,'パトロールバード'],[800,'ガードバード']],BNAME={A:'見破りフクロウ',B:'カギ番バード',C:'倉庫番バード',D:'門番バード'};
+function progGet(){try{const p=JSON.parse(localStorage.getItem(PK)||'{}');return{xp:p.xp||0,badges:p.badges||{}}}catch(e){return{xp:0,badges:{}}}}
+function lvOf(xp){let i=0;LV.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
+function secStats(){return Object.keys(SECTIONS).map(k=>{const ix=S.qs.map((q,i)=>q.sec===k?i:-1).filter(i=>i>=0);const ok=ix.filter(isRight).length;return{k,ok,n:ix.length,earned:ok/ix.length>=.8}})}
+const GAP=190,SECOBS={A:'o-A',B:'o-B',C:'o-C',D:'o-D'};
+function buildTrack(){
+  const w=$('#world');
+  w.innerHTML=S.qs.map((q,i)=>`<div class="ob" data-i="${i}" style="left:${166+i*GAP}px"><span class="mk"></span><svg viewBox="0 0 60 70"><use href="#${SECOBS[q.sec]}"/></svg><span class="num">${i+1}</span></div>`).join('')+S.qs.map((q,i)=>i<24&&S.qs[i+1].sec!==q.sec?`<div class="cp" style="left:${166+(i+1)*GAP}px"><span class="cpl">ステージ${S.qs[i+1].sec}</span><svg viewBox="0 0 60 70"><use href="#o-F"/></svg></div>`:'').join('')+`<div class="ob" style="left:${166+25*GAP}px"><svg viewBox="0 0 60 70"><use href="#o-F"/></svg><span class="num">ゴール</span></div>`;
+  S.ti=0;w.style.transition='none';w.style.transform='translateX(0)';
+  $('#track').classList.remove('hide');$('#tk-btn').classList.add('hide');hudTest(0);
+}
+function hudTest(i){const q=S.qs[i];$('#tk-l').innerHTML=`<b>セキュリティフライト</b> · ステージ ${'ABCD'.indexOf(q.sec)+1}/4 · ${esc(q.secName)}`;$('#tk-r').textContent=`障害物 ${i+1}/25`;
+  document.querySelectorAll('.ob').forEach(o=>o.classList.toggle('cur',+o.dataset.i===i))}
+function hopBird(cls){const b=$('#bird');b.className.baseVal='';b.removeAttribute('class');void b.getBoundingClientRect();b.setAttribute('class',cls)}
+function moveTrack(i){
+  if(S.done||S.ti===i)return;
+  const fwd=i>S.ti;S.ti=i;const w=$('#world');
+  w.style.transition='transform .7s linear';w.style.transform=`translateX(${-i*GAP}px)`;
+  if(fwd)hopBird('hop');hudTest(i);
+}
+function markOb(k,ok){const o=document.querySelector(`.ob[data-i="${k}"]`);o.classList.add(ok?'ok':'bad');o.querySelector('.mk').textContent=ok?'✓':'✗'}
+function trackFinal(){
+  clearTimeout(S.rp);const w=$('#world');w.style.transition='none';w.style.transform=`translateX(${-25*GAP}px)`;
+  S.qs.forEach((_,k)=>markOb(k,isRight(k)));
+  $('#tk-l').innerHTML=`<b>フライト終了</b> · ゴール到着`;$('#tk-r').innerHTML=`残った羽根：<b>${S.score}/25</b>`;
+  const b=$('#tk-btn');b.textContent='フライトを再生';b.classList.remove('hide');b.onclick=startReplay;
+}
+function startReplay(){
+  clearTimeout(S.rp);const w=$('#world');
+  document.querySelectorAll('.ob').forEach(o=>{o.classList.remove('ok','bad','cur');const m=o.querySelector('.mk');if(m)m.textContent=''});
+  w.style.transition='none';w.style.transform='translateX(0)';
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return trackFinal();
+  let k=0,feathers=25;const b=$('#tk-btn');b.textContent='スキップ';b.classList.remove('hide');b.onclick=trackFinal;
+  $('#tk-l').innerHTML='<b>フライト再生</b> · 鳥が障害物を一つずつ越えていきます';$('#tk-r').innerHTML=`羽根：<b>${feathers}/25</b>`;
+  const step=()=>{
+    if(k>=25){S.played=true;return trackFinal()}
+    const ok=isRight(k),kk=k;
+    w.style.transition='transform .38s linear';w.style.transform=`translateX(${-(k+1)*GAP}px)`;
+    hopBird(ok?'hop fast':'bump');
+    S.rp=setTimeout(()=>{markOb(kk,ok);if(!ok){feathers--;const f=document.createElement('i');f.className='feather';$('.sky').appendChild(f);setTimeout(()=>f.remove(),900);$('#tk-r').innerHTML=`羽根：<b>${feathers}/25</b>`}},190);
+    k++;S.rp=setTimeout(step,430);
+  };
+  S.rp=setTimeout(step,300);
+}
+function tick(){$('#clock').textContent=fmt(Math.max(S.left,0));$('#timer').classList.toggle('low',S.left<=300)}
+function buildGrid(){
+  $('#grid').innerHTML=S.qs.map((q,i)=>`<button data-i="${i}" aria-label="問${i+1}">${i+1}</button>`).join('');
+  $('#grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.i=+b.dataset.i;S.done?renderReview():renderQ()};
+  paintGrid();
+}
+function isRight(i){const q=S.qs[i],a=[...q.a].sort().join(),s=[...S.sel[i]].sort().join();return a===s}
+function paintGrid(){
+  const n=S.sel.filter(x=>x.length).length;
+  $('#prog').textContent=`${n}/25`;$('#progbar').style.width=n/25*100+'%';
+  [...$('#grid').children].forEach((b,i)=>{
+    b.className=(S.done?(isRight(i)?'ok':'no'):S.sel[i].length?'ans':'')+(S.flag[i]&&!S.done?' flag':'')+(i===S.i?' cur':'');
+    b.setAttribute('aria-current',i===S.i);const lk=!S.done&&i>(S.max||0);b.disabled=lk;b.classList.toggle('lock',lk)});
+}
+function renderQ(){
+  S.max=Math.max(S.max||0,S.i);moveTrack(S.i);
+  const i=S.i,q=S.qs[i],letters='ABCDEF';
+  $('#view').innerHTML=`<div class="card">
+   <div class="qmeta"><span class="tag">ステージ${q.sec} · ${esc(q.secName)}</span><span class="tag ${q.multi?'multi':''}">${q.multi?'正しいものをすべて選択':'1つ選択'}</span><span class="note">問${i+1}/25</span></div>
+   <p class="q" id="qt">${esc(q.q)}</p>
+   <div class="opts" role="${q.multi?'group':'radiogroup'}" aria-labelledby="qt">
+   ${q.opts.map((o,k)=>`<button class="opt ${q.multi?'multi':''}" role="${q.multi?'checkbox':'radio'}" aria-checked="${S.sel[i].includes(o[0])}" data-k="${o[0]}"><span class="k">${letters[k]}</span><span>${esc(o[1])}</span></button>`).join('')}
+   </div>
+   <div class="nav"><div class="l"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← 前の問題</button><button class="btn ghost" id="flag">${S.flag[i]?'マークを外す':'⚑ 見直し用にマーク'}</button></div>
+   <div class="l">${i<24?'<button class="btn pri" id="next">次へ →</button>':'<button class="btn lime" id="submit">提出する</button>'}</div></div></div>`;
+  $('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const k=b.dataset.k,s=S.sel[i];
+    if(q.multi){S.sel[i]=s.includes(k)?s.filter(x=>x!==k):[...s,k]}else S.sel[i]=[k];
+    save();renderQ();$('.opt[data-k="'+k+'"]')?.focus();paintGrid()};
+  $('#prev').onclick=()=>{S.i--;renderQ()};
+  $('#flag').onclick=()=>{S.flag[i]=!S.flag[i];renderQ()};
+  if($('#next'))$('#next').onclick=()=>{S.i++;renderQ()};
+  if($('#submit'))$('#submit').onclick=confirmSubmit;
+  paintGrid();scrollTo({top:0,behavior:'smooth'});
+}
+function ask(t,p,yes,no){return new Promise(r=>{$('#dt').textContent=t;$('#dp').textContent=p;$('#dyes').textContent=yes;$('#dno').textContent=no;const d=$('#dlg');d.showModal();$('#dyes').onclick=()=>{d.close();r(true)};$('#dno').onclick=()=>{d.close();r(false)}})}
+async function confirmSubmit(){
+  const un=S.sel.map((x,i)=>x.length?null:i+1).filter(Boolean),fl=S.flag.filter(Boolean).length;
+  let p=un.length?`未回答の問題が${un.length}問あります（問${un.join('、')}）。`:'25問すべてに回答しました。';
+  if(fl)p+=`見直し用マークが付いた問題が${fl}問あります。`;
+  if(await ask('提出しますか？',p+'提出後は修正できません。','提出する','戻る'))finish(false);
+}
+function save(){try{localStorage.setItem('torilab-quiz-draft',JSON.stringify({sel:S.sel,flag:S.flag,left:S.left}))}catch(e){}}
+function finish(auto){
+  clearInterval(S.t);S.done=true;S.auto=auto;S.spent=DURATION-Math.max(S.left,0);
+  S.score=S.qs.filter((_,i)=>isRight(i)).length;
+  {const p=progGet(),st=secStats(),nw=st.filter(s=>s.earned&&!p.badges[s.k]).map(s=>s.k),gain=S.score*10+nw.length*25,before=p.xp;
+   st.forEach(s=>{if(s.earned)p.badges[s.k]=true});p.xp+=gain;S.gain={gain,nw,before,after:p.xp,st};
+   try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+  try{const l=lbGet();l.push({id:S.id,name:S.name,dept:S.dept,s:S.score,t:S.spent});localStorage.setItem(LBK,JSON.stringify(l.slice(-300)))}catch(e){}
+  try{localStorage.removeItem('torilab-quiz-draft');const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');h.push({d:new Date().toISOString(),s:S.score,t:S.spent});localStorage.setItem('torilab-quiz-hist',JSON.stringify(h.slice(-20)))}catch(e){}
+  $('#pill').textContent='結果';$('#timer').classList.add('hide');
+  $('#seqnote').classList.add('hide');$('#legend').innerHTML='<span style="--c:1"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>正解</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bad);margin-right:6px"></i>不正解</span>';
+  S.i=0;renderResult();scrollTo({top:0});
+}
+function renderResult(){
+  const pts=S.score*4,pass=S.score>=PASS,tier=TIERS.find(t=>pts>=t[0]&&pts<=t[1])||TIERS[2];
+  const sec=Object.keys(SECTIONS).map(k=>{const ix=S.qs.map((q,i)=>q.sec===k?i:-1).filter(i=>i>=0);const ok=ix.filter(isRight).length;return{k,ok,n:ix.length}});
+  const worst=[...sec].sort((a,b)=>a.ok/a.n-b.ok/b.n)[0];
+  $('#view').innerHTML=`<div class="card"><div class="result"><div class="ring" style="--p:${pts};--c:${pass?'var(--ok)':'var(--bad)'}"><div><b>${S.score}/25</b><span>${pts}/100点</span></div></div>
+  <div><span class="verdict ${pass?'pass':'fail'}">${tier[2]}</span><h1 style="font-size:38px">${pass?'テストに合格しました。':'正答数が20/25問に達していません。'}</h1>
+  <p style="margin-top:10px">${tier[3]}。解答時間 ${fmt(S.spent)}${S.auto?'（時間切れのため自動提出）':''}。</p>
+  <p class="note" style="margin-top:6px">最も補強が必要なステージ：ステージ${worst.k} · ${SECTIONS[worst.k]}（${worst.ok}/${worst.n}問正解）</p></div></div></div>
+  <div class="card" style="margin-top:16px"><h2>ステージ別の結果</h2><div class="secbars">${sec.map(s=>`<div class="row"><span>ステージ${s.k} · ${SECTIONS[s.k]}</span><div class="bar"><i style="width:${s.ok/s.n*100}%;background:${s.ok/s.n>=.8?'var(--ok)':'var(--bad)'}"></i></div><b>${s.ok}/${s.n}</b></div>`).join('')}</div>
+  <h2 style="margin-top:28px">評価区分</h2><table class="tier"><tr><th>得点</th><th>評価</th><th>対応</th></tr>${TIERS.map(t=>`<tr class="${t===tier?'me':''}"><td>${t[0]===0?'60未満':t[0]+'〜'+t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')}</table>
+  <h2 style="margin-top:28px">バッジ</h2><div class="badges">${S.gain.st.map(s=>`<div class="bd ${s.earned?'on':'off'}">${S.gain.nw.includes(s.k)?'<span class="new">NEW</span>':''}<svg viewBox="0 0 64 64"><use href="#b-${s.k}"/></svg><b>${BNAME[s.k]}</b><span>ステージ${s.k} · ${s.ok}/${s.n}問正解</span></div>`).join('')}</div><p class="note" style="margin-top:8px">ステージ内の80%以上の問題に正解すると、そのステージのバッジを獲得できます。</p>
+  ${(()=>{const g=S.gain,li=lvOf(g.after),cur=LV[li],nx=LV[li+1];const pct=nx?(g.after-cur[0])/(nx[0]-cur[0])*100:100;return`<div class="xpbox"><div class="xprow"><div><small>今回の経験値</small><div class="big">+${g.gain} XP</div><small>正解${S.score}問 × 10${g.nw.length?` + 新バッジ${g.nw.length}個 × 25`:''}</small></div><div style="text-align:right"><small>レベル${li+1}</small><div style="font-size:22px;font-weight:800">${cur[1]}</div><small>累計 ${g.after} XP</small></div></div><div class="bar"><i style="width:${pct}%"></i></div><small>${nx?`レベル${li+2}（${nx[1]}）まであと${nx[0]-g.after} XPです。`:'最高レベルに到達しました。'}経験値は記録のためのもので、合否には影響しません。</small></div>`})()}
+  <div class="lbhead" style="margin-top:28px"><h2>全社ランキング</h2><span class="note" id="myrank"></span></div><div id="board"></div><div class="nav noprint"><div class="l"><button class="btn pri" id="rev">正答と解説を見る</button><button class="btn ghost" onclick="print()">印刷／PDF保存</button></div><button class="btn lime" id="again">もう一度受験</button></div></div>`;
+  $('#rev').onclick=()=>renderReview();$('#again').onclick=()=>location.reload();paintGrid();
+  $('#track').classList.remove('hide');S.played?trackFinal():startReplay();publishResult();
+}
+let filter='all';
+function renderReview(){
+  clearTimeout(S.rp);$('#track').classList.add('hide');
+  const L='ABCDEF';
+  const items=S.qs.map((q,i)=>({q,i,ok:isRight(i)})).filter(x=>filter==='all'||(filter==='wrong'?!x.ok:x.ok));
+  $('#view').innerHTML=`<div class="card"><h2>正答と解説</h2><p class="note">複数選択問題は、正しい選択肢を過不足なく選んだ場合のみ正解となります。</p>
+  <div class="filters"><button data-f="all" aria-pressed="${filter==='all'}">すべて（25）</button><button data-f="wrong" aria-pressed="${filter==='wrong'}">不正解（${25-S.score}）</button><button data-f="right" aria-pressed="${filter==='right'}">正解（${S.score}）</button><button id="back" class="noprint" style="margin-left:auto">← 結果に戻る</button></div>
+  ${items.map(({q,i,ok})=>`<article class="rv ${ok?'ok':'no'}" id="r${i}"><div class="qmeta"><span class="tag">問${i+1} · ステージ${q.sec}</span><span class="tag ${ok?'':'multi'}" style="${ok?'background:#eaf8ef':'background:#fdeeee'}">${ok?'正解':'不正解'}</span>${q.multi?'<span class="tag multi">複数選択</span>':''}</div>
+  <h3>${esc(q.q)}</h3><div class="opts">${q.opts.map((o,k)=>{const sel=S.sel[i].includes(o[0]),cor=q.a.includes(o[0]);return`<div class="opt ${cor&&sel?'right':sel?'wrong':cor?'right miss':''}"><span class="k">${L[k]}</span><span>${esc(o[1])}${sel?' <b>（あなたの選択）</b>':''}${cor&&!sel?' <b>（正答）</b>':''}</span></div>`}).join('')}</div>
+  ${S.sel[i].length?'':'<p class="note" style="margin-top:10px">この問題には回答していません。</p>'}
+  <div class="expl">${esc(q.e)}<br><small>ISO/IEC 27002:2022 管理策：${esc(q.iso)}</small></div></article>`).join('')||'<p style="margin-top:16px">該当する問題はありません。</p>'}</div>`;
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderReview()});
+  $('#back').onclick=renderResult;paintGrid();
+  if(S.i&&$('#r'+S.i))$('#r'+S.i).scrollIntoView();
+}
+function intro(){
+  $('#side').classList.add('hide');$('.shell').style.gridTemplateColumns='1fr';
+  $('#view').innerHTML=`<div class="card hero"><span class="pill" style="justify-self:start">Security Awareness</span>
+  <h1><em>情報セキュリティ</em>意識調査テスト</h1>
+  <p>日常業務に関する25問のシナリオ問題で、リスクを見分けて正しい行動を選ぶ力を測ります。ISO/IEC 27001およびISO/IEC 27002:2022の人的管理策に準拠しています。</p>
+  <div class="stats"><div class="stat"><b>25</b><span>問題数</span></div><div class="stat"><b>30′</b><span>制限時間</span></div><div class="stat"><b>20/25</b><span>合格に必要な正答数（80%）</span></div><div class="stat"><b>7</b><span>複数選択問題</span></div></div>
+  <div class="startrow"><div class="namebox"><label class="lbl" for="nm" style="color:var(--ink)">ランキングに表示する名前</label><input id="nm" maxlength="24" autocomplete="off" placeholder="任意の名前（例：スズメ）"><label class="lbl" for="dp" style="color:var(--ink);margin-top:8px">部署</label><select id="dp"><option value="">部署を選択</option>${DEPTS.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div><button class="btn pri" id="go" disabled>テストを開始 →</button></div></div>
+  <div class="card" style="margin-top:16px"><h2>4つの知識ステージ</h2><div class="sections" style="margin-top:14px"><div><b>A · 6問</b><span>詐欺・ソーシャルエンジニアリングの識別</span></div><div><b>B · 6問</b><span>アカウント・端末・リモートワーク</span></div><div><b>C · 7問</b><span>データの分類・共有・保護</span></div><div><b>D · 6問</b><span>オフィスセキュリティ・インシデント・報告</span></div></div>
+  <p class="note" style="margin-top:16px">各問4点です。複数選択問題は、正しい選択肢を過不足なく選んだ場合のみ得点となります。制限時間を過ぎると自動的に提出されます。問1から順に解答し、前の問題に戻って修正できます。選択肢の順序は受験ごとにランダムに並び替えられます。</p>
+  <div id="hist" class="note" style="margin-top:8px"></div></div>
+  <div class="card" style="margin-top:16px"><div class="lbhead"><h2>全社ランキング</h2><span class="note" id="myrank"></span>${ENDPOINT?'':'<button class="linkbtn" id="lbclr">この端末のテストデータを削除</button>'}</div><div id="board"></div></div>`;
+  try{const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');const pg=progGet();if(h.length){const l=h[h.length-1];$('#hist').textContent=`この端末での前回の結果：${l.s}/25（${l.s*4}点）。レベル${lvOf(pg.xp)+1} · ${LV[lvOf(pg.xp)][1]} · ${pg.xp} XP · バッジ${Object.keys(pg.badges).length}/4`}}catch(e){}
+  const nm=$('#nm'),go=$('#go'),dp=$('#dp');
+  try{nm.value=localStorage.getItem('torilab-quiz-name')||'';dp.value=localStorage.getItem('torilab-quiz-dept')||''}catch(e){}
+  const chk=()=>{go.disabled=!nm.value.trim()||!dp.value};chk();nm.oninput=chk;dp.onchange=chk;
+  const start=()=>{const n=nm.value.trim().replace(/\s+/g,' ');if(!n){nm.focus();return}if(!dp.value){dp.focus();return}try{localStorage.setItem('torilab-quiz-name',n);localStorage.setItem('torilab-quiz-dept',dp.value)}catch(e){}$('.shell').style.gridTemplateColumns='';newAttempt(n,dp.value)};
+  go.onclick=start;nm.onkeydown=e=>{if(e.key==='Enter')start()};
+  renderBoard('');
+  if($('#lbclr'))$('#lbclr').onclick=async()=>{if(!lbGet().length)return;if(await ask('ランキングを削除しますか？','このブラウザに保存されたテスト結果はすべて削除され、元に戻せません。','削除','残す')){localStorage.removeItem(LBK);intro()}};
+}
+addEventListener('beforeunload',e=>{if(S&&!S.done){e.preventDefault();e.returnValue=''}});
+intro();
+</script>
+</body>
+</html>

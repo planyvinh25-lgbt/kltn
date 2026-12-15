@@ -1,0 +1,807 @@
+[
+ {
+  "n": 1,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Bạn nhận email \"IT Helpdesk\" báo mật khẩu sắp hết hạn, yêu cầu bấm vào liên kết để gia hạn trong 2 giờ. Tên hiển thị giống email nội bộ, nhưng địa chỉ gửi là it-helpdesk@torilab-support.co và liên kết trỏ tới một địa chỉ IP. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Bấm vào liên kết và đổi mật khẩu ngay cho kịp hạn"
+   ],
+   [
+    "B",
+    "Trả lời email để hỏi lại IT có đúng là họ gửi không"
+   ],
+   [
+    "C",
+    "Không bấm liên kết, báo cáo email qua kênh IT Helpdesk/Security Alert của công ty"
+   ],
+   [
+    "D",
+    "Xóa email và không cần báo ai"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Tên miền lệch và liên kết trỏ tới IP là dấu hiệu giả mạo. Xóa email mà không báo khiến IT không chặn được chiến dịch đang nhắm vào cả công ty.",
+  "iso": "6.3, 6.8"
+ },
+ {
+  "n": 2,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Những dấu hiệu nào cho thấy một email có thể là lừa đảo?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Tên miền người gửi gần giống nhưng khác tên miền thật của công ty hoặc đối tác"
+   ],
+   [
+    "B",
+    "Liên kết dùng địa chỉ IP hoặc dịch vụ rút gọn đường dẫn"
+   ],
+   [
+    "C",
+    "Nội dung thúc giục làm ngay, dọa khóa tài khoản hoặc mất quyền lợi"
+   ],
+   [
+    "D",
+    "Tệp đính kèm dạng ZIP, ISO hoặc có macro từ người gửi lạ"
+   ],
+   [
+    "E",
+    "Email có logo và chữ ký đầy đủ của công ty"
+   ],
+   [
+    "F",
+    "Liên kết bắt đầu bằng https://"
+   ]
+  ],
+  "a": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "e": "Logo, chữ ký và https:// đều dễ giả mạo; https chỉ cho biết kết nối được mã hóa, không cho biết trang web là thật.",
+  "iso": "6.3, 8.23"
+ },
+ {
+  "n": 3,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Kế toán nhận email có tên hiển thị là Giám đốc, yêu cầu chuyển gấp 500 triệu đồng cho một đối tác mới trước 17h và dặn \"đang họp, đừng gọi\". Cách xử lý đúng là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Chuyển ngay vì yêu cầu đến từ Giám đốc và đang gấp"
+   ],
+   [
+    "B",
+    "Trả lời email để xin Giám đốc xác nhận lại"
+   ],
+   [
+    "C",
+    "Dừng giao dịch, gọi Giám đốc qua số điện thoại nội bộ đã biết, rồi báo bộ phận IT/ATTT kiểm tra email"
+   ],
+   [
+    "D",
+    "Chuyển một nửa số tiền trước để không lỡ việc"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Xác minh qua kênh độc lập đã biết trước; trả lời email chỉ nói chuyện với kẻ giả mạo. \"Đừng gọi\" là thủ đoạn cắt đường xác minh.",
+  "iso": "6.3, 5.14"
+ },
+ {
+  "n": 4,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Một nhà cung cấp quen gửi email báo đổi số tài khoản nhận tiền, kèm hóa đơn PDF và số điện thoại liên hệ mới. Những việc nào bạn nên làm?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Tạm dừng thanh toán theo tài khoản mới"
+   ],
+   [
+    "B",
+    "Gọi nhà cung cấp theo số điện thoại đã lưu trong hồ sơ, không dùng số trong email"
+   ],
+   [
+    "C",
+    "Gọi theo số điện thoại mới ghi trong email để xác nhận cho nhanh"
+   ],
+   [
+    "D",
+    "Chuyển email cho bộ phận IT/ATTT kiểm tra"
+   ],
+   [
+    "E",
+    "Trả lời chính email đó để nhà cung cấp xác nhận lại"
+   ]
+  ],
+  "a": [
+   "A",
+   "B",
+   "D"
+  ],
+  "e": "Số điện thoại trong email giả có thể cũng là của kẻ tấn công; chỉ tin số đã lưu trong hồ sơ nhà cung cấp.",
+  "iso": "5.14, 5.19"
+ },
+ {
+  "n": 5,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Một người gọi điện tự xưng là nhân viên IT, nói đang đồng bộ hệ thống và nhờ bạn đọc mã OTP vừa gửi về điện thoại. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Đọc mã OTP vì người gọi biết tên và phòng ban của bạn"
+   ],
+   [
+    "B",
+    "Không đọc mã OTP cho bất kỳ ai, kết thúc cuộc gọi và báo IT qua kênh chính thức"
+   ],
+   [
+    "C",
+    "Chỉ đọc 3 số đầu để kiểm tra người gọi"
+   ],
+   [
+    "D",
+    "Gửi mã OTP qua tin nhắn thay vì đọc qua điện thoại"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "IT không bao giờ cần mã OTP của người dùng; đưa OTP là trao luôn lớp bảo vệ thứ hai.",
+  "iso": "5.17, 6.3"
+ },
+ {
+  "n": 6,
+  "sec": "A",
+  "secName": "Nhận diện lừa đảo và tấn công phi kỹ thuật",
+  "q": "Bạn nhận email viết rất tự nhiên, không lỗi chính tả, nhắc đúng tên dự án và tên trưởng nhóm, đề nghị mở tài liệu \"cập nhật yêu cầu khách hàng\" qua một liên kết lạ. Nhận định nào đúng?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Email đúng tên dự án và không lỗi chính tả thì an toàn"
+   ],
+   [
+    "B",
+    "Kẻ tấn công có thể dùng AI để viết email cá nhân hóa rất thuyết phục, nên cần kiểm tra người gửi, liên kết và tính hợp lý của yêu cầu"
+   ],
+   [
+    "C",
+    "Chỉ email tiếng Anh mới cần cảnh giác"
+   ],
+   [
+    "D",
+    "Bộ lọc thư rác của công ty đã chặn hết email lừa đảo"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "AI giúp email lừa đảo cá nhân hóa và không còn lỗi chính tả, nên văn phong tốt không còn là dấu hiệu an toàn.",
+  "iso": "6.3, 5.7"
+ },
+ {
+  "n": 7,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Những cách đăng nhập nào sau đây thực sự là xác thực đa yếu tố (MFA)?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Mật khẩu + mã OTP từ ứng dụng xác thực trên điện thoại"
+   ],
+   [
+    "B",
+    "Mật khẩu + câu hỏi bí mật"
+   ],
+   [
+    "C",
+    "Thẻ thông minh + mã PIN"
+   ],
+   [
+    "D",
+    "Mật khẩu + mã PIN"
+   ],
+   [
+    "E",
+    "Khóa bảo mật phần cứng (FIDO2) + vân tay trên khóa"
+   ]
+  ],
+  "a": [
+   "A",
+   "C",
+   "E"
+  ],
+  "e": "MFA cần hai loại yếu tố khác nhau (biết / có / là). B và D đều là hai thứ \"biết\".",
+  "iso": "8.5"
+ },
+ {
+  "n": 8,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Chính sách mật khẩu của công ty quy định độ dài tối thiểu khác nhau theo loại tài khoản. Phát biểu nào đúng?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Mọi tài khoản chỉ cần 8 ký tự là đủ nếu có chữ hoa và số"
+   ],
+   [
+    "B",
+    "Tài khoản quản trị, tài khoản đặc quyền phải dùng mật khẩu dài hơn tài khoản người dùng thường, và không được dùng lại mật khẩu giữa các hệ thống"
+   ],
+   [
+    "C",
+    "Được dùng chung một mật khẩu mạnh cho nhiều hệ thống nếu đã bật MFA"
+   ],
+   [
+    "D",
+    "Được lưu mật khẩu trong file Excel trên máy nếu file đặt mật khẩu"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Tài khoản đặc quyền bị lộ gây thiệt hại lớn hơn nên yêu cầu cao hơn; dùng lại mật khẩu khiến một lần lộ thành nhiều lần lộ. Điền độ dài cụ thể theo chính sách nội bộ khi giải thích.",
+  "iso": "5.17, 8.2"
+ },
+ {
+  "n": 9,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Chuột trên máy tính của bạn tự di chuyển và trình duyệt tự mở trang lạ. Hành động đầu tiên đúng là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Tắt nguồn máy ngay để cắt kết nối"
+   ],
+   [
+    "B",
+    "Chạy phần mềm diệt virus rồi tiếp tục làm việc"
+   ],
+   [
+    "C",
+    "Ngắt kết nối mạng (rút cáp, tắt Wi-Fi), giữ nguyên nguồn máy và báo bộ phận IT ngay"
+   ],
+   [
+    "D",
+    "Khởi động lại máy để xem hiện tượng còn không"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Ngắt mạng chặn kẻ tấn công điều khiển tiếp; giữ nguồn để IT còn điều tra được.",
+  "iso": "5.25, 5.26, 6.8"
+ },
+ {
+  "n": 10,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Vì sao khi nghi máy tính bị xâm nhập, bạn không nên tắt nguồn máy?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Để có thể tiếp tục làm việc trong lúc chờ IT"
+   ],
+   [
+    "B",
+    "Để giữ lại dữ liệu đang nằm trong bộ nhớ RAM (tiến trình đang chạy, kết nối, dấu vết mã độc) phục vụ điều tra"
+   ],
+   [
+    "C",
+    "Vì tắt nguồn đột ngột sẽ làm hỏng ổ cứng"
+   ],
+   [
+    "D",
+    "Vì mã độc sẽ tự gỡ khi máy vẫn bật"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Tắt nguồn xóa sạch RAM, nơi chứa tiến trình, kết nối và dấu vết mã độc chỉ tồn tại khi máy còn bật.",
+  "iso": "5.28"
+ },
+ {
+  "n": 11,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Bạn đang làm việc ở quán cà phê, VPN công ty không kết nối được, nhưng cần vào hệ thống ERP gấp. Những cách xử lý nào phù hợp?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Dùng Wi-Fi của quán vì mạng có đặt mật khẩu"
+   ],
+   [
+    "B",
+    "Chuyển sang 4G hoặc điểm phát cá nhân rồi kết nối lại VPN"
+   ],
+   [
+    "C",
+    "Tạo phiếu nhờ bộ phận IT hỗ trợ sự cố VPN"
+   ],
+   [
+    "D",
+    "Tắt VPN tạm thời để truy cập cho nhanh"
+   ],
+   [
+    "E",
+    "Chỉ truy cập hệ thống nội bộ khi đã có kết nối an toàn"
+   ]
+  ],
+  "a": [
+   "B",
+   "C",
+   "E"
+  ],
+  "e": "Wi-Fi công cộng có mật khẩu vẫn dùng chung với người lạ; tắt VPN là bỏ lớp bảo vệ duy nhất của kết nối.",
+  "iso": "6.7, 8.20"
+ },
+ {
+  "n": 12,
+  "sec": "B",
+  "secName": "Tài khoản, thiết bị và làm việc từ xa",
+  "q": "Bạn phát hiện mất điện thoại có cài email và ứng dụng chat của công ty. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Chờ thêm 1–2 ngày xem có tìm lại được không rồi mới báo"
+   ],
+   [
+    "B",
+    "Chỉ đổi mật khẩu email từ máy tính là đủ"
+   ],
+   [
+    "C",
+    "Báo ngay cho IT và quản lý trực tiếp để thu hồi phiên đăng nhập, khóa tài khoản từ xa và đổi mật khẩu"
+   ],
+   [
+    "D",
+    "Nhắn tin vào số điện thoại bị mất nhờ người nhặt được trả lại"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Thu hồi phiên và khóa từ xa càng sớm càng thu hẹp thời gian kẻ nhặt được máy dùng tài khoản.",
+  "iso": "8.1, 6.8"
+ },
+ {
+  "n": 13,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Bạn cần gửi cho đối tác một tệp thuộc mức dữ liệu Mật qua email (chính sách cho phép). Cách làm đúng theo quy định nội bộ là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Mã hóa tệp và ghi mật khẩu giải mã ngay trong nội dung cùng email"
+   ],
+   [
+    "B",
+    "Mã hóa tệp, gửi qua email và báo mật khẩu giải mã qua một kênh độc lập (điện thoại, tin nhắn)"
+   ],
+   [
+    "C",
+    "Gửi tệp không mã hóa vì email công ty đã được bảo vệ"
+   ],
+   [
+    "D",
+    "Tải tệp lên Google Drive cá nhân rồi gửi đường dẫn công khai"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Mật khẩu đi cùng email thì ai đọc được email là mở được tệp; kênh độc lập tách hai thứ ra.",
+  "iso": "5.12, 5.14"
+ },
+ {
+  "n": 14,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Với dữ liệu thuộc mức Hạn chế, những cách trao đổi nào được phép?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Gửi qua email nếu tệp đã được mã hóa"
+   ],
+   [
+    "B",
+    "Truyền qua giao thức SFTP hoặc kênh truyền tệp đã được công ty phê duyệt"
+   ],
+   [
+    "C",
+    "Đặt trong kho lưu trữ nội bộ có phân quyền và cấp quyền cho đúng người cần dùng"
+   ],
+   [
+    "D",
+    "Tải lên Google Drive hoặc Dropbox cá nhân"
+   ],
+   [
+    "E",
+    "Gửi qua Zalo hoặc Telegram cá nhân cho nhanh"
+   ],
+   [
+    "F",
+    "Chép vào USB cá nhân để mang đi"
+   ]
+  ],
+  "a": [
+   "B",
+   "C"
+  ],
+  "e": "Dữ liệu Hạn chế không đi qua email kể cả khi đã mã hóa, và không đặt trên kênh cá nhân; chỉ dùng kênh đã phê duyệt.",
+  "iso": "5.12, 5.13, 5.14"
+ },
+ {
+  "n": 15,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Đội QA cần dữ liệu giống thật để kiểm thử, nhưng bảng khách hàng chứa số CCCD và số điện thoại. Những cách làm nào phù hợp?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Che giấu (masking) các trường nhạy cảm trước khi đưa sang môi trường test"
+   ],
+   [
+    "B",
+    "Sao chép nguyên dữ liệu production sang môi trường test"
+   ],
+   [
+    "C",
+    "Giả danh hóa hoặc token hóa số CCCD, số điện thoại"
+   ],
+   [
+    "D",
+    "Dùng dữ liệu tổng hợp (synthetic data) do công cụ sinh ra"
+   ],
+   [
+    "E",
+    "Chỉ cần đặt mật khẩu cho database test"
+   ],
+   [
+    "F",
+    "Giới hạn người được truy cập dữ liệu test và xóa khi hết nhu cầu"
+   ]
+  ],
+  "a": [
+   "A",
+   "C",
+   "D",
+   "F"
+  ],
+  "e": "Các cách này giảm dữ liệu cá nhân thật trong môi trường test; đặt mật khẩu không đủ để bảo vệ dữ liệu cá nhân.",
+  "iso": "8.11, 8.33, 5.34"
+ },
+ {
+  "n": 16,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Trước khi đưa ảnh chụp màn hình hoặc video ghi lỗi lên công cụ quản lý lỗi, bạn nên làm gì?",
+  "multi": true,
+  "opts": [
+   [
+    "A",
+    "Che dữ liệu khách hàng, token, mật khẩu hoặc thông tin dự án nhạy cảm xuất hiện trên hình"
+   ],
+   [
+    "B",
+    "Kiểm tra ai đang có quyền xem dự án trên công cụ quản lý lỗi"
+   ],
+   [
+    "C",
+    "Đăng nguyên bản vì công cụ là nội bộ"
+   ],
+   [
+    "D",
+    "Ưu tiên tái hiện lỗi bằng dữ liệu test giả thay vì dữ liệu thật"
+   ],
+   [
+    "E",
+    "Gửi video qua tin nhắn cá nhân cho đồng nghiệp xem trước cho nhanh"
+   ]
+  ],
+  "a": [
+   "A",
+   "B",
+   "D"
+  ],
+  "e": "Ảnh chụp và video lỗi thường lộ dữ liệu khách hàng mà không ai để ý; công cụ nội bộ vẫn có thể có người ngoài dự án hoặc bên thứ ba.",
+  "iso": "8.11, 8.12"
+ },
+ {
+  "n": 17,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Một lập trình viên phát hiện mình vừa đẩy file cấu hình chứa API key lên kho mã nguồn nội bộ có nhiều người truy cập. Nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Lặng lẽ xóa file trong commit mới, không cần báo ai"
+   ],
+   [
+    "B",
+    "Báo ngay trưởng nhóm và IT để thu hồi, cấp lại key và xử lý lịch sử mã nguồn"
+   ],
+   [
+    "C",
+    "Chờ xem có ai dùng key đó không rồi mới xử lý"
+   ],
+   [
+    "D",
+    "Đổi tên file cấu hình để người khác khó tìm"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Key đã lọ ra phải coi là đã lộ và phải thu hồi; xóa bằng commit mới vẫn để lại key trong lịch sử. Báo sớm được xử lý theo nguyên tắc không đổ lỗi.",
+  "iso": "8.4, 6.8, 8.28"
+ },
+ {
+  "n": 18,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Bạn muốn nhờ chatbot AI hỗ trợ phân tích một đoạn mã lỗi có kèm dữ liệu mẫu của khách hàng. Cách làm đúng là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Dán vào chatbot AI công cộng nếu đã xóa tên khách hàng"
+   ],
+   [
+    "B",
+    "Chỉ dùng công cụ AI trong danh sách công ty phê duyệt; không đưa mã nguồn, dữ liệu khách hàng hay dữ liệu nội bộ vào công cụ công cộng; dùng dữ liệu giả định khi cần"
+   ],
+   [
+    "C",
+    "Được dùng vì chatbot AI không lưu lại nội dung"
+   ],
+   [
+    "D",
+    "Được dùng nếu bạn đăng nhập bằng tài khoản trả phí cá nhân"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Dữ liệu đưa vào công cụ AI công cộng có thể bị lưu lại ngoài tầm kiểm soát của công ty; xóa tên khách hàng chưa chắc đã ẩn danh.",
+  "iso": "5.10, 5.14, 5.34"
+ },
+ {
+  "n": 19,
+  "sec": "C",
+  "secName": "Phân loại, chia sẻ và bảo vệ dữ liệu",
+  "q": "Một khách hàng gọi đến yêu cầu xóa toàn bộ dữ liệu cá nhân của họ khỏi hệ thống. Nhân viên tiếp nhận nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Tự xóa dữ liệu ngay để đáp ứng khách hàng"
+   ],
+   [
+    "B",
+    "Từ chối vì dữ liệu đã thuộc về công ty"
+   ],
+   [
+    "C",
+    "Ghi nhận yêu cầu, không tự cam kết hay xóa, chuyển đến đầu mối Pháp chế/bảo vệ dữ liệu và IT xử lý theo quy trình"
+   ],
+   [
+    "D",
+    "Hứa với khách sẽ xóa trong ngày rồi báo IT sau"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Quyền yêu cầu xóa dữ liệu có điều kiện và ngoại lệ; chỉ bộ phận có thẩm quyền được quyết định và trả lời theo thời hạn luật định.",
+  "iso": "5.34"
+ },
+ {
+  "n": 20,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Bạn thấy một tài liệu thuộc mức dữ liệu Hạn chế bị in lỗi và bỏ quên ở máy in. Cách xử lý đúng là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Vò lại và bỏ vào thùng rác bên cạnh máy in"
+   ],
+   [
+    "B",
+    "Để nguyên tại chỗ cho người in tự quay lại lấy"
+   ],
+   [
+    "C",
+    "Thu hồi tài liệu, trả cho người in hoặc đưa vào máy hủy giấy theo quy định"
+   ],
+   [
+    "D",
+    "Chụp ảnh gửi vào nhóm chat chung để hỏi tài liệu của ai"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Vò nát rồi bỏ thùng rác thường vẫn đọc lại được; chụp ảnh gửi nhóm làm lộ thêm một lần.",
+  "iso": "7.7, 7.14"
+ },
+ {
+  "n": 21,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Một đồng nghiệp quen mặt quên thẻ ra vào và nhờ đi theo bạn qua cửa văn phòng. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Cho đi cùng vì đã biết mặt"
+   ],
+   [
+    "B",
+    "Cho mượn thẻ của mình để đồng nghiệp tự quẹt"
+   ],
+   [
+    "C",
+    "Lịch sự từ chối và hướng dẫn đồng nghiệp đến lễ tân hoặc bảo vệ để đăng ký thẻ tạm"
+   ],
+   [
+    "D",
+    "Giữ cửa mở cho tất cả mọi người đi sau"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Đi kèm qua cửa (tailgating) làm hệ thống ra vào mất tác dụng, dù người đó quen mặt.",
+  "iso": "7.2"
+ },
+ {
+  "n": 22,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Bạn nhặt được một USB dán nhãn \"Thưởng Q3\" ở khu vực tiếp khách. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Cắm vào máy của mình để xem của ai rồi trả lại"
+   ],
+   [
+    "B",
+    "Cắm vào máy test của đội QA cho an toàn"
+   ],
+   [
+    "C",
+    "Không cắm vào bất kỳ máy nào, bàn giao cho bộ phận IT kiểm tra"
+   ],
+   [
+    "D",
+    "Bỏ vào thùng đồ thất lạc của lễ tân"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "USB bỏ rơi là mồi nhử phổ biến; máy test vẫn nối mạng công ty. Chỉ IT kiểm tra trên máy cách ly.",
+  "iso": "7.10, 8.7"
+ },
+ {
+  "n": 23,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Bạn rời bàn làm việc 5 phút để đi lấy nước. Việc cần làm là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Không cần làm gì vì văn phòng đã có kiểm soát ra vào"
+   ],
+   [
+    "B",
+    "Khóa màn hình máy tính (Windows + L hoặc Ctrl + Cmd + Q) và cất tài liệu nhạy cảm trên bàn"
+   ],
+   [
+    "C",
+    "Tắt màn hình rời là đủ"
+   ],
+   [
+    "D",
+    "Nhờ đồng nghiệp ngồi bên cạnh trông giúp"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Tắt màn hình rời không khóa phiên làm việc; kiểm soát ra vào không chặn được khách, nhà thầu đã ở trong văn phòng.",
+  "iso": "7.7, 8.1"
+ },
+ {
+  "n": 24,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Bạn nhận một đường dẫn chia sẻ tài liệu đáng ngờ từ tài khoản chat của đồng nghiệp. Bạn đã nhắn hỏi lại qua chính tài khoản chat đó và được trả lời \"ok, mở đi\". Bước tiếp theo đúng là gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Mở đường dẫn vì đã xác minh xong"
+   ],
+   [
+    "B",
+    "Không cần báo cáo vì sự việc nhỏ"
+   ],
+   [
+    "C",
+    "Chưa mở, xác minh qua kênh khác (gọi điện, gặp trực tiếp) và báo cáo qua kênh chính thức vì tài khoản chat có thể đã bị chiếm"
+   ],
+   [
+    "D",
+    "Đăng cảnh báo vào nhóm chat chung thay cho việc báo IT"
+   ]
+  ],
+  "a": [
+   "C"
+  ],
+  "e": "Hỏi lại qua chính kênh đáng ngờ không phải là xác minh. Sự việc \"nhỏ\" vẫn cần báo vì có thể là một phần của chiến dịch lớn hơn.",
+  "iso": "6.8, 5.24"
+ },
+ {
+  "n": 25,
+  "sec": "D",
+  "secName": "An ninh văn phòng, sự cố và báo cáo",
+  "q": "Bạn lỡ bấm vào liên kết trong một email lừa đảo và đã nhập mật khẩu công ty. Bạn nên làm gì?",
+  "multi": false,
+  "opts": [
+   [
+    "A",
+    "Đổi mật khẩu và không nói với ai để tránh bị khiển trách"
+   ],
+   [
+    "B",
+    "Báo IT ngay để thu hồi phiên đăng nhập, đổi mật khẩu và kiểm tra tài khoản; báo sớm là việc được khuyến khích, không bị đổ lỗi"
+   ],
+   [
+    "C",
+    "Theo dõi vài ngày xem tài khoản có bất thường không"
+   ],
+   [
+    "D",
+    "Xóa lịch sử trình duyệt và email đó"
+   ]
+  ],
+  "a": [
+   "B"
+  ],
+  "e": "Mỗi phút chậm báo là thêm thời gian cho kẻ tấn công dùng mật khẩu; đổi mật khẩu không thu hồi được phiên đã bị chiếm.",
+  "iso": "6.8, 5.26"
+ }
+]

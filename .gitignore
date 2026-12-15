@@ -1,0 +1,12 @@
+# Chỉ đưa lên những gì được liệt kê dưới đây
+/*
+!/.gitignore
+!/README.md
+!/quiz-bao-mat/
+!/quiz-bao-mat-ja/
+!/KLTN ver 2/
+/KLTN ver 2/*
+!/KLTN ver 2/KLTN_TORILAB_V8.docx
+!/KLTN ver 2/KLTN_TORILAB_JA.docx
+~$*
+__pycache__/
