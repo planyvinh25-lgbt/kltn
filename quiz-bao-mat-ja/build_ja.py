@@ -119,6 +119,26 @@ R = [
  ("'<button class=\"linkbtn\" id=\"lbclr\">Xóa dữ liệu thử trên máy này</button>'", "'<button class=\"linkbtn\" id=\"lbclr\">この端末のテストデータを削除</button>'"),
  ("`Lần làm gần nhất trên máy này: ${l.s}/25 (${l.s*4} điểm). Cấp ${lvOf(pg.xp)+1} · ${LV[lvOf(pg.xp)][1]} · ${pg.xp} XP · ${Object.keys(pg.badges).length}/4 huy hiệu.`", "`この端末での前回の結果：${l.s}/25（${l.s*4}点）。レベル${lvOf(pg.xp)+1} · ${LV[lvOf(pg.xp)][1]} · ${pg.xp} XP · バッジ${Object.keys(pg.badges).length}/4`"),
  ("ask('Xóa bảng xếp hạng?','Toàn bộ kết quả thử đã lưu trên trình duyệt này sẽ bị xóa và không khôi phục được.','Xóa','Giữ lại')", "ask('ランキングを削除しますか？','このブラウザに保存されたテスト結果はすべて削除され、元に戻せません。','削除','残す')"),
+ # --- tách Luyện tập / Bài kiểm tra chính thức (2026-12-17) ---
+ ("[60,76,'Cần bồi dưỡng','Ôn lại học liệu, làm lại trong 14 ngày']", "[60,76,'要補強','教材を復習し、14日以内に再受験']"),
+ ("SECW=()=>PR()?'Chặng':'Phần'", "SECW=()=>PR()?'ステージ':'パート'"),
+ ("$('#pill').textContent=mode==='practice'?'Đang luyện tập':'Đang làm bài';$('#topnote').textContent='Người làm: '+name;", "$('#pill').textContent=mode==='practice'?'演習中':'受験中';$('#topnote').textContent='受験者：'+name;"),
+ ("$('#pill').textContent=PR()?'Kết quả luyện tập':'Kết quả';", "$('#pill').textContent=PR()?'演習結果':'結果';"),
+ ("${pr?'Luyện tập':tier[2]}", "${pr?'演習':tier[2]}"),
+ ("'Bạn đã đạt mức 20/25 ở lượt luyện tập.'", "'演習で20/25問以上に正解しました。'"),
+ ("'Chưa đủ 20/25 câu đúng ở lượt luyện tập.'", "'演習では正答数が20/25問に達していません。'"),
+ ("'Bạn đã vượt qua bài kiểm tra.'", "'テストに合格しました。'"),
+ ("'Chưa đủ 20/25 câu đúng.'", "'正答数が20/25問に達していません。'"),
+ ("${pr?'':tier[3]+'. '}Thời gian làm bài ${fmt(S.spent)}${S.auto?' (hết giờ, hệ thống tự nộp)':''}.", "${pr?'':tier[3]+'。'}解答時間 ${fmt(S.spent)}${S.auto?'（時間切れのため自動提出）':''}。"),
+ (' Huy hiệu chỉ có ở phần luyện tập.', 'バッジは演習でのみ獲得できます。'),
+ ('id="again">Luyện tập lại</button>', 'id="again">もう一度演習する</button>'),
+ ('Bài kiểm tra chính thức chỉ hiển thị tổng điểm. Đáp án và phần giải thích hiển thị khi bạn đạt từ 20/25 câu đúng.', '正式なテストでは合計点のみが表示されます。正答と解説は、20/25問以上に正解して合格した後に表示されます。'),
+ ('<span class="tag">Câu ${i+1} · ${SECW()} ${q.sec}</span>', '<span class="tag">問${i+1} · ${SECW()} ${q.sec}</span>'),
+ ('id="gop" disabled>Luyện tập</button>', 'id="gop" disabled>演習する</button>'),
+ ('id="go" disabled>Bắt đầu bài kiểm tra →</button>', 'id="go" disabled>テストを開始 →</button>'),
+ ('<h2>Bốn phần kiến thức</h2>', '<h2>4つの知識パート</h2>'),
+ ('Luyện tập: có Chuyến bay bảo mật theo bốn chặng, huy hiệu theo chặng và xem đáp án sau mỗi lượt; kết quả không lên bảng xếp hạng. Bài kiểm tra chính thức: chỉ hiển thị tổng điểm, đáp án và giải thích hiển thị khi đạt từ 20/25 câu đúng.', '演習：4つのステージからなる「セキュリティフライト」、ステージ別のバッジがあり、毎回正答を確認できます。結果はランキングに反映されません。正式なテスト：合計点のみが表示され、正答と解説は20/25問以上に正解した場合に表示されます。'),
+ ("`Lần làm bài kiểm tra gần nhất trên máy này: ${l.s}/25 (${l.s*4} điểm). Huy hiệu luyện tập: ${Object.keys(pg.badges).length}/4.`", "`この端末での前回のテスト結果：${l.s}/25（${l.s*4}点）。演習バッジ：${Object.keys(pg.badges).length}/4`"),
 ]
 miss = []
 for a, b in R:

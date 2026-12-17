@@ -143,6 +143,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .bd b{display:block;font-size:16px}.bd span{font-size:14px;color:var(--mut)}
 .bd.off svg{filter:grayscale(1);opacity:.3}.bd.on{border-color:var(--ink);background:#f4ffd6}
 .bd .new{position:absolute;top:8px;right:8px;background:var(--lime);border-radius:99px;font-size:12px;font-weight:800;padding:2px 10px;color:var(--ink)}
+.gobtns{display:flex;gap:10px;flex-wrap:wrap}
 .xpbox{background:var(--ink);color:#fff;border-radius:16px;padding:20px;margin-top:12px;background:radial-gradient(120% 140% at 100% 0,#2c3d12 0,var(--ink) 60%)}
 .xpbox .big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--lime);line-height:1}
 .xpbox .bar{background:rgba(255,255,255,.18);margin:12px 0 8px}.xpbox .bar i{background:var(--lime)}
@@ -187,17 +188,18 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 <script>
 const QUESTIONS=[{"n": 1, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "「IT Helpdesk」から、パスワードの有効期限が近いため2時間以内にリンクをクリックして更新するよう求めるメールが届きました。表示名は社内のメールと同じですが、送信元アドレスは it-helpdesk@torilab-support.co で、リンク先はIPアドレスになっています。どうすべきですか。", "multi": false, "opts": [["A", "期限に間に合うよう、リンクをクリックしてすぐにパスワードを変更する"], ["B", "メールに返信し、本当にIT部門が送ったものか確認する"], ["C", "リンクはクリックせず、社内のIT Helpdesk／Security Alert窓口にメールを報告する"], ["D", "メールを削除し、誰にも報告しない"]], "a": ["C"], "e": "ドメインの相違やIPアドレスを指すリンクはなりすましの特徴である。報告せずにメールを削除すると、会社全体を狙った攻撃キャンペーンをIT部門が遮断できなくなる。", "iso": "6.3, 6.8"}, {"n": 2, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "フィッシングメールの可能性を示す特徴はどれですか。", "multi": true, "opts": [["A", "送信元ドメインが、自社又は取引先の本物のドメインに似ているが異なる"], ["B", "リンクにIPアドレス又は短縮URLサービスが使われている"], ["C", "本文がすぐの対応を急かし、アカウントのロックや不利益をほのめかしている"], ["D", "見知らぬ送信者からのZIP形式・ISO形式又はマクロ付きの添付ファイルがある"], ["E", "メールに会社のロゴと署名が完全に入っている"], ["F", "リンクが https:// で始まっている"]], "a": ["A", "B", "C", "D"], "e": "ロゴ、署名および https:// はいずれも容易に偽装できる。https は通信が暗号化されていることを示すにすぎず、サイトが本物であることを示すものではない。", "iso": "6.3, 8.23"}, {"n": 3, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "経理担当者のもとに、表示名が社長のメールが届き、新規取引先へ17時までに5億ドンを至急送金するよう指示し、「会議中なので電話はしないように」と書かれていました。正しい対応はどれですか。", "multi": false, "opts": [["A", "社長からの至急の依頼なので、すぐに送金する"], ["B", "メールに返信し、社長に改めて確認を求める"], ["C", "取引を止め、既知の社内電話番号で社長に電話して確認したうえで、IT／情報セキュリティ担当部門にメールの調査を依頼する"], ["D", "業務に支障が出ないよう、先に半額だけ送金する"]], "a": ["C"], "e": "事前に把握している独立した経路で確認する。メールへの返信はなりすまし犯とやり取りするだけである。「電話はしないように」は確認の経路を断つ手口である。", "iso": "6.3, 5.14"}, {"n": 4, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "取引のある仕入先から、振込先口座の変更を知らせるメールが、PDFの請求書と新しい連絡先電話番号を添えて届きました。行うべきことはどれですか。", "multi": true, "opts": [["A", "新しい口座への支払いを一時保留する"], ["B", "メールに記載された番号ではなく、台帳に登録済みの電話番号で仕入先に電話する"], ["C", "早く確認するため、メールに記載された新しい電話番号に電話する"], ["D", "メールをIT／情報セキュリティ担当部門に転送して調査を依頼する"], ["E", "同じメールに返信し、仕入先に改めて確認してもらう"]], "a": ["A", "B", "D"], "e": "偽メールに記載された電話番号も攻撃者のものである可能性がある。信頼できるのは仕入先台帳に登録済みの番号のみである。", "iso": "5.14, 5.19"}, {"n": 5, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "IT部門の社員を名乗る人物から電話があり、システムを同期中なので、たった今スマートフォンに届いたOTPを読み上げてほしいと頼まれました。どうすべきですか。", "multi": false, "opts": [["A", "相手が自分の名前と部署を知っているので、OTPを読み上げる"], ["B", "誰に対してもOTPは伝えず、電話を切って正式な窓口からIT部門に報告する"], ["C", "相手を確かめるため、最初の3桁だけを読み上げる"], ["D", "電話で読み上げる代わりに、OTPをメッセージで送る"]], "a": ["B"], "e": "IT部門が利用者のOTPを必要とすることはない。OTPを教えることは第二の防御層を明け渡すことに等しい。", "iso": "5.17, 6.3"}, {"n": 6, "sec": "A", "secName": "詐欺・ソーシャルエンジニアリングの識別", "q": "非常に自然な文章で誤字もなく、プロジェクト名とチームリーダーの名前も正しく書かれたメールが届き、見知らぬリンクから「顧客要件の更新」資料を開くよう求めています。正しい認識はどれですか。", "multi": false, "opts": [["A", "プロジェクト名が正しく誤字もないメールは安全である"], ["B", "攻撃者はAIを使って非常に説得力のあるパーソナライズされたメールを作成できるため、送信者、リンクおよび依頼内容の妥当性を確認する必要がある"], ["C", "警戒が必要なのは英語のメールだけである"], ["D", "会社の迷惑メールフィルターがフィッシングメールをすべて遮断している"]], "a": ["B"], "e": "AIによってフィッシングメールはパーソナライズされ、誤字もなくなったため、文章の質の高さはもはや安全の目安にならない。", "iso": "6.3, 5.7"}, {"n": 7, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "次のログイン方法のうち、本当に多要素認証（MFA）にあたるものはどれですか。", "multi": true, "opts": [["A", "パスワード＋スマートフォンの認証アプリによるOTP"], ["B", "パスワード＋秘密の質問"], ["C", "ICカード＋PINコード"], ["D", "パスワード＋PINコード"], ["E", "ハードウェアセキュリティキー（FIDO2）＋キー上での指紋認証"]], "a": ["A", "C", "E"], "e": "MFAには異なる2種類の要素（知識・所持・生体）が必要である。BとDはいずれも「知識」の要素を2つ組み合わせたものにすぎない。", "iso": "8.5"}, {"n": 8, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "会社のパスワード方針では、アカウント種別ごとに異なるパスワードの最低文字数が定められています。正しい記述はどれですか。", "multi": false, "opts": [["A", "大文字と数字を含めば、どのアカウントも8文字で十分である"], ["B", "管理者アカウントや特権アカウントは一般ユーザーのアカウントより長いパスワードを使わなければならず、システム間でパスワードを使い回してはならない"], ["C", "MFAを有効にしていれば、一つの強力なパスワードを複数のシステムで共用してよい"], ["D", "ファイルにパスワードを設定していれば、端末上のExcelファイルにパスワードを保存してよい"]], "a": ["B"], "e": "特権アカウントは漏えい時の被害が大きいため、より厳しい要件が課される。パスワードを使い回すと、1回の漏えいが複数の漏えいにつながる。", "iso": "5.17, 8.2"}, {"n": 9, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "パソコンのマウスポインターが勝手に動き、ブラウザが見知らぬページを勝手に開きました。最初にとるべき正しい行動はどれですか。", "multi": false, "opts": [["A", "接続を断つため、すぐにパソコンの電源を切る"], ["B", "ウイルス対策ソフトを実行し、そのまま作業を続ける"], ["C", "ネットワークから切り離し（LANケーブルを抜く、Wi-Fiを切る）、電源は入れたままにして、すぐにIT部門に報告する"], ["D", "現象が続くか確かめるため、パソコンを再起動する"]], "a": ["C"], "e": "ネットワークを切り離すことで攻撃者による遠隔操作の継続を防ぎ、電源を入れたままにすることでIT部門が調査できる状態を保つ。", "iso": "5.25, 5.26, 6.8"}, {"n": 10, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "パソコンへの侵入が疑われるとき、電源を切るべきでないのはなぜですか。", "multi": false, "opts": [["A", "IT部門を待つ間も作業を続けられるようにするため"], ["B", "RAM上のデータ（実行中のプロセス、通信、マルウェアの痕跡）を調査のために保全するため"], ["C", "突然電源を切るとハードディスクが故障するため"], ["D", "パソコンの電源が入っている間にマルウェアが自動的に削除されるため"]], "a": ["B"], "e": "電源を切るとRAMの内容が消去される。RAMには、端末の電源が入っている間しか存在しないプロセス、通信およびマルウェアの痕跡が含まれている。", "iso": "5.28"}, {"n": 11, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "カフェで作業中に会社のVPNがつながらず、急いでERPシステムにアクセスする必要があります。適切な対応はどれですか。", "multi": true, "opts": [["A", "パスワードが設定されているので、店のWi-Fiを使う"], ["B", "4G回線又は個人のテザリングに切り替えてから、VPNに再接続する"], ["C", "チケットを起票し、VPNの不具合についてIT部門に支援を依頼する"], ["D", "早くアクセスするため、一時的にVPNを切る"], ["E", "安全な接続が確保できたときにのみ社内システムにアクセスする"]], "a": ["B", "C", "E"], "e": "パスワード付きの公衆Wi-Fiでも見知らぬ人と共用している。VPNを切ることは、通信を守る唯一の防御層を外すことである。", "iso": "6.7, 8.20"}, {"n": 12, "sec": "B", "secName": "アカウント・端末・リモートワーク", "q": "会社のメールとチャットアプリを入れたスマートフォンを紛失したことに気づきました。どうすべきですか。", "multi": false, "opts": [["A", "見つかるかどうか1〜2日様子を見てから報告する"], ["B", "パソコンからメールのパスワードを変更するだけで十分である"], ["C", "すぐにIT部門と直属の上司に報告し、ログインセッションの失効、アカウントの遠隔ロックおよびパスワードの変更を行ってもらう"], ["D", "紛失した電話番号にメッセージを送り、拾った人に返却を頼む"]], "a": ["C"], "e": "セッションの失効と遠隔ロックが早いほど、端末を拾った者がアカウントを使える時間を短くできる。", "iso": "8.1, 6.8"}, {"n": 13, "sec": "C", "secName": "データの分類・共有・保護", "q": "「機密」（Confidential）に分類されるファイルを、メールで取引先に送る必要があります（方針上は認められています）。社内規程に沿った正しい方法はどれですか。", "multi": false, "opts": [["A", "ファイルを暗号化し、復号パスワードを同じメールの本文に記載する"], ["B", "ファイルを暗号化してメールで送り、復号パスワードは別の独立した経路（電話、メッセージ）で伝える"], ["C", "会社のメールは保護されているので、暗号化せずにファイルを送る"], ["D", "個人のGoogle Driveにファイルをアップロードし、公開リンクを送る"]], "a": ["B"], "e": "パスワードがメールと同じ経路で送られると、メールを読める者は誰でもファイルを開ける。独立した経路を使うことで両者を分離できる。", "iso": "5.12, 5.14"}, {"n": 14, "sec": "C", "secName": "データの分類・共有・保護", "q": "「制限」（Restricted）に分類されるデータについて、認められているやり取りの方法はどれですか。", "multi": true, "opts": [["A", "ファイルを暗号化していればメールで送る"], ["B", "SFTP又は会社が承認したファイル転送手段で送る"], ["C", "アクセス権限を設定した社内ストレージに置き、必要な人だけに権限を付与する"], ["D", "個人のGoogle Drive又はDropboxにアップロードする"], ["E", "早く届くよう、個人のZaloやTelegramで送る"], ["F", "持ち出すために個人のUSBメモリにコピーする"]], "a": ["B", "C"], "e": "「制限」のデータは、暗号化していてもメールでは送らず、個人の手段にも置かない。承認された手段のみを使う。", "iso": "5.12, 5.13, 5.14"}, {"n": 15, "sec": "C", "secName": "データの分類・共有・保護", "q": "QAチームが試験用に本物に近いデータを必要としていますが、顧客テーブルには国民身分証（CCCD）番号と電話番号が含まれています。適切な方法はどれですか。", "multi": true, "opts": [["A", "テスト環境に移す前に、機微な項目をマスキングする"], ["B", "本番（production）データをそのままテスト環境にコピーする"], ["C", "国民身分証番号と電話番号を仮名化又はトークン化する"], ["D", "ツールで生成した合成データ（synthetic data）を使う"], ["E", "テスト用データベースにパスワードを設定するだけでよい"], ["F", "テストデータにアクセスできる者を限定し、不要になったら削除する"]], "a": ["A", "C", "D", "F"], "e": "これらの方法はテスト環境における実在の個人データを減らす。パスワードの設定だけでは個人データの保護として不十分である。", "iso": "8.11, 8.33, 5.34"}, {"n": 16, "sec": "C", "secName": "データの分類・共有・保護", "q": "不具合のスクリーンショットや録画を不具合管理ツールに投稿する前に、何をすべきですか。", "multi": true, "opts": [["A", "画像に写っている顧客データ、トークン、パスワード又は機微なプロジェクト情報を隠す"], ["B", "不具合管理ツール上で誰がそのプロジェクトの閲覧権限を持っているか確認する"], ["C", "社内ツールなので、そのまま投稿する"], ["D", "実データではなく、ダミーのテストデータで不具合を再現することを優先する"], ["E", "早く見てもらうため、個人のメッセージで同僚に録画を先に送る"]], "a": ["A", "B", "D"], "e": "不具合のスクリーンショットや録画は、誰も気づかないうちに顧客データを露出させることが多い。社内ツールであっても、プロジェクト外の者や第三者がアクセスできる場合がある。", "iso": "8.11, 8.12"}, {"n": 17, "sec": "C", "secName": "データの分類・共有・保護", "q": "ある開発者が、APIキーを含む設定ファイルを、多くの人がアクセスできる社内のソースコードリポジトリにプッシュしてしまったことに気づきました。どうすべきですか。", "multi": false, "opts": [["A", "誰にも報告せず、新しいコミットでこっそりファイルを削除する"], ["B", "すぐにチームリーダーとIT部門に報告し、キーの失効と再発行を行い、リポジトリの履歴を処理する"], ["C", "誰かがそのキーを使うかどうか様子を見てから対応する"], ["D", "他の人に見つかりにくいよう、設定ファイルの名前を変更する"]], "a": ["B"], "e": "露出したキーは漏えいしたものとみなし、失効させなければならない。新しいコミットで削除しても、キーは履歴に残る。早期の報告はノーブレイム（責任を追及しない）の原則に基づいて処理される。", "iso": "8.4, 6.8, 8.28"}, {"n": 18, "sec": "C", "secName": "データの分類・共有・保護", "q": "顧客のサンプルデータを含む不具合のあるコードの分析を、AIチャットボットに手伝ってもらいたいと考えています。正しい方法はどれですか。", "multi": false, "opts": [["A", "顧客名を削除していれば、公開のAIチャットボットに貼り付ける"], ["B", "会社が承認したリストにあるAIツールだけを使い、公開ツールにはソースコード、顧客データおよび社内データを入力しない。必要な場合はダミーデータを使う"], ["C", "AIチャットボットは内容を保存しないので、使ってよい"], ["D", "個人の有料アカウントでログインしていれば、使ってよい"]], "a": ["B"], "e": "公開のAIツールに入力したデータは、会社の管理が及ばない場所に保存される可能性がある。顧客名を削除しても匿名化されたとは限らない。", "iso": "5.10, 5.14, 5.34"}, {"n": 19, "sec": "C", "secName": "データの分類・共有・保護", "q": "ある顧客から電話があり、システムから自分の個人データをすべて削除するよう求められました。受け付けた従業員はどうすべきですか。", "multi": false, "opts": [["A", "顧客の要望に応えるため、自分ですぐにデータを削除する"], ["B", "データはすでに会社のものなので、断る"], ["C", "依頼内容を記録し、自分では約束も削除もせず、法務／個人データ保護の担当窓口とIT部門に回して手順どおりに処理してもらう"], ["D", "当日中に削除すると顧客に約束し、後でIT部門に連絡する"]], "a": ["C"], "e": "データの削除請求権には条件と例外がある。判断し、法定期限内に回答できるのは権限を持つ部門のみである。", "iso": "5.34"}, {"n": 20, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "「制限」に分類される書類が、印刷ミスのままプリンターに置き忘れられているのを見つけました。正しい対応はどれですか。", "multi": false, "opts": [["A", "丸めてプリンター横のごみ箱に捨てる"], ["B", "印刷した人が取りに戻るまで、そのままにしておく"], ["C", "書類を回収し、印刷した本人に返すか、規程に従ってシュレッダーにかける"], ["D", "誰の書類か尋ねるため、写真を撮って全体のグループチャットに投稿する"]], "a": ["C"], "e": "丸めて一般ごみに捨てた書類は読み取られうる。写真を撮ってグループに送ると、さらにもう一度漏えいが生じる。", "iso": "7.7, 7.14"}, {"n": 21, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "顔見知りの同僚が入退室カードを忘れ、あなたの後についてオフィスのドアを通らせてほしいと頼んできました。どうすべきですか。", "multi": false, "opts": [["A", "顔見知りなので一緒に通す"], ["B", "自分のカードを貸して、同僚自身にかざしてもらう"], ["C", "丁寧に断り、受付又は警備員のところで仮カードを登録するよう案内する"], ["D", "後ろに続く全員のためにドアを開けておく"]], "a": ["C"], "e": "共連れ（テールゲーティング）は、相手が顔見知りであっても入退室管理システムを無効にする。", "iso": "7.2"}, {"n": 22, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "応接エリアで「Q3賞与」とラベルが貼られたUSBメモリを拾いました。どうすべきですか。", "multi": false, "opts": [["A", "持ち主を確かめて返すため、自分のパソコンに挿す"], ["B", "安全のため、QAチームのテスト用端末に挿す"], ["C", "どの端末にも挿さず、IT部門に引き渡して調べてもらう"], ["D", "受付の遺失物入れに入れる"]], "a": ["C"], "e": "放置されたUSBメモリはよくある囮である。テスト用端末も社内ネットワークにつながっている。調査はIT部門が隔離された端末で行う。", "iso": "7.10, 8.7"}, {"n": 23, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "水を取りに行くため、5分間席を離れます。すべきことはどれですか。", "multi": false, "opts": [["A", "オフィスには入退室管理があるので、何もしなくてよい"], ["B", "パソコンの画面をロックし（Windows + L又はCtrl + Cmd + Q）、机上の機微な書類をしまう"], ["C", "外付けモニターの電源を切れば十分である"], ["D", "隣の席の同僚に見ていてもらう"]], "a": ["B"], "e": "外付けモニターの電源を切っても作業セッションはロックされない。入退室管理では、すでにオフィス内にいる来訪者や委託業者を防げない。", "iso": "7.7, 8.1"}, {"n": 24, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "同僚のチャットアカウントから、不審な文書共有リンクが届きました。同じチャットアカウントで問い合わせたところ、「ok、開いて」と返信がありました。次にとるべき正しい行動はどれですか。", "multi": false, "opts": [["A", "確認が済んだので、リンクを開く"], ["B", "小さな出来事なので、報告は不要である"], ["C", "チャットアカウントが乗っ取られている可能性があるため、リンクは開かず、別の経路（電話、対面）で確認し、正式な窓口から報告する"], ["D", "IT部門に報告する代わりに、全体のグループチャットに注意喚起を投稿する"]], "a": ["C"], "e": "不審な経路そのものを通じて問い合わせても確認にはならない。「小さな」出来事であっても、より大きな攻撃キャンペーンの一部である可能性があるため報告が必要である。", "iso": "6.8, 5.24"}, {"n": 25, "sec": "D", "secName": "オフィスセキュリティ・インシデント・報告", "q": "フィッシングメールのリンクをうっかりクリックし、会社のパスワードを入力してしまいました。どうすべきですか。", "multi": false, "opts": [["A", "叱責を避けるため、パスワードを変更して誰にも言わない"], ["B", "すぐにIT部門に報告し、ログインセッションの失効、パスワードの変更およびアカウントの調査を行ってもらう。早期の報告は推奨される行動であり、責任を問われることはない"], ["C", "アカウントに異常がないか数日間様子を見る"], ["D", "ブラウザの履歴とそのメールを削除する"]], "a": ["B"], "e": "報告が1分遅れるごとに、攻撃者がパスワードを使える時間が増える。パスワードを変更しても、すでに乗っ取られたセッションは失効しない。", "iso": "6.8, 5.26"}];
 const DURATION=30*60, PASS=20, SECTIONS={A:'詐欺の識別',B:'アカウントと端末',C:'データ',D:'オフィスと報告'};
-const TIERS=[[92,100,'優秀','チームのセキュリティ推進担当（セキュリティチャンピオン）の候補'],[80,88,'合格','全員と同様に毎月の短い復習に参加'],[60,76,'要補強','誤答の多いステージを復習し、14日以内に再受験'],[0,59,'不合格','全モジュールを学習し直し、直属の上司の指導のもとで再受験']];
+const TIERS=[[92,100,'優秀','チームのセキュリティ推進担当（セキュリティチャンピオン）の候補'],[80,88,'合格','全員と同様に毎月の短い復習に参加'],[60,76,'要補強','教材を復習し、14日以内に再受験'],[0,59,'不合格','全モジュールを学習し直し、直属の上司の指導のもとで再受験']];
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S; // state
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PR=()=>S&&S.mode==='practice', SECW=()=>PR()?'ステージ':'パート', REVEAL=()=>S.done&&(PR()||S.score>=PASS);
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function newAttempt(name,dept){
-  S={name,dept,id:Date.now(),i:0,left:DURATION,done:false,t:null,
+function newAttempt(name,dept,mode){
+  S={name,dept,mode,id:Date.now(),i:0,left:DURATION,done:false,t:null,
      qs:QUESTIONS.map(q=>({...q,opts:shuffle(q.opts)})),sel:QUESTIONS.map(()=>[]),flag:QUESTIONS.map(()=>false),started:Date.now()};
   S.t=setInterval(()=>{S.left--;tick();if(S.left<=0){finish(true)}},1000);
-  $('#side').classList.remove('hide');$('#pill').textContent='受験中';$('#topnote').textContent='受験者：'+name;
-  buildGrid();buildTrack();renderQ();tick();
+  $('#side').classList.remove('hide');$('#pill').textContent=mode==='practice'?'演習中':'受験中';$('#topnote').textContent='受験者：'+name;
+  buildGrid();if(mode==='practice')buildTrack();else $('#track').classList.add('hide');renderQ();tick();
 }
 
 
@@ -250,9 +252,8 @@ async function publishResult(){
   renderBoard(mk);
 }
 
-const PK='torilab-quiz-prog',LV=[[0,'ヒナ鳥'],[150,'若鳥'],[400,'パトロールバード'],[800,'ガードバード']],BNAME={A:'見破りフクロウ',B:'カギ番バード',C:'倉庫番バード',D:'門番バード'};
-function progGet(){try{const p=JSON.parse(localStorage.getItem(PK)||'{}');return{xp:p.xp||0,badges:p.badges||{}}}catch(e){return{xp:0,badges:{}}}}
-function lvOf(xp){let i=0;LV.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
+const PK='torilab-quiz-prog',BNAME={A:'見破りフクロウ',B:'カギ番バード',C:'倉庫番バード',D:'門番バード'};
+function progGet(){try{const p=JSON.parse(localStorage.getItem(PK)||'{}');return{badges:p.badges||{}}}catch(e){return{badges:{}}}}
 function secStats(){return Object.keys(SECTIONS).map(k=>{const ix=S.qs.map((q,i)=>q.sec===k?i:-1).filter(i=>i>=0);const ok=ix.filter(isRight).length;return{k,ok,n:ix.length,earned:ok/ix.length>=.8}})}
 const GAP=190,SECOBS={A:'o-A',B:'o-B',C:'o-C',D:'o-D'};
 function buildTrack(){
@@ -265,7 +266,7 @@ function hudTest(i){const q=S.qs[i];$('#tk-l').innerHTML=`<b>セキュリティ�
   document.querySelectorAll('.ob').forEach(o=>o.classList.toggle('cur',+o.dataset.i===i))}
 function hopBird(cls){const b=$('#bird');b.className.baseVal='';b.removeAttribute('class');void b.getBoundingClientRect();b.setAttribute('class',cls)}
 function moveTrack(i){
-  if(S.done||S.ti===i)return;
+  if(!PR()||S.done||S.ti===i)return;
   const fwd=i>S.ti;S.ti=i;const w=$('#world');
   w.style.transition='transform .7s linear';w.style.transform=`translateX(${-i*GAP}px)`;
   if(fwd)hopBird('hop');hudTest(i);
@@ -297,7 +298,7 @@ function startReplay(){
 function tick(){$('#clock').textContent=fmt(Math.max(S.left,0));$('#timer').classList.toggle('low',S.left<=300)}
 function buildGrid(){
   $('#grid').innerHTML=S.qs.map((q,i)=>`<button data-i="${i}" aria-label="問${i+1}">${i+1}</button>`).join('');
-  $('#grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.i=+b.dataset.i;S.done?renderReview():renderQ()};
+  $('#grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.i=+b.dataset.i;S.done?(REVEAL()&&renderReview()):renderQ()};
   paintGrid();
 }
 function isRight(i){const q=S.qs[i],a=[...q.a].sort().join(),s=[...S.sel[i]].sort().join();return a===s}
@@ -305,14 +306,14 @@ function paintGrid(){
   const n=S.sel.filter(x=>x.length).length;
   $('#prog').textContent=`${n}/25`;$('#progbar').style.width=n/25*100+'%';
   [...$('#grid').children].forEach((b,i)=>{
-    b.className=(S.done?(isRight(i)?'ok':'no'):S.sel[i].length?'ans':'')+(S.flag[i]&&!S.done?' flag':'')+(i===S.i?' cur':'');
+    b.className=(REVEAL()?(isRight(i)?'ok':'no'):S.sel[i].length?'ans':'')+(S.flag[i]&&!S.done?' flag':'')+(i===S.i?' cur':'');
     b.setAttribute('aria-current',i===S.i);const lk=!S.done&&i>(S.max||0);b.disabled=lk;b.classList.toggle('lock',lk)});
 }
 function renderQ(){
   S.max=Math.max(S.max||0,S.i);moveTrack(S.i);
   const i=S.i,q=S.qs[i],letters='ABCDEF';
   $('#view').innerHTML=`<div class="card">
-   <div class="qmeta"><span class="tag">ステージ${q.sec} · ${esc(q.secName)}</span><span class="tag ${q.multi?'multi':''}">${q.multi?'正しいものをすべて選択':'1つ選択'}</span><span class="note">問${i+1}/25</span></div>
+   <div class="qmeta"><span class="tag">${SECW()} ${q.sec} · ${esc(q.secName)}</span><span class="tag ${q.multi?'multi':''}">${q.multi?'正しいものをすべて選択':'1つ選択'}</span><span class="note">問${i+1}/25</span></div>
    <p class="q" id="qt">${esc(q.q)}</p>
    <div class="opts" role="${q.multi?'group':'radiogroup'}" aria-labelledby="qt">
    ${q.opts.map((o,k)=>`<button class="opt ${q.multi?'multi':''}" role="${q.multi?'checkbox':'radio'}" aria-checked="${S.sel[i].includes(o[0])}" data-k="${o[0]}"><span class="k">${letters[k]}</span><span>${esc(o[1])}</span></button>`).join('')}
@@ -339,39 +340,44 @@ function save(){try{localStorage.setItem('torilab-quiz-draft',JSON.stringify({se
 function finish(auto){
   clearInterval(S.t);S.done=true;S.auto=auto;S.spent=DURATION-Math.max(S.left,0);
   S.score=S.qs.filter((_,i)=>isRight(i)).length;
-  {const p=progGet(),st=secStats(),nw=st.filter(s=>s.earned&&!p.badges[s.k]).map(s=>s.k),gain=S.score*10+nw.length*25,before=p.xp;
-   st.forEach(s=>{if(s.earned)p.badges[s.k]=true});p.xp+=gain;S.gain={gain,nw,before,after:p.xp,st};
+  if(PR()){const p=progGet(),st=secStats(),nw=st.filter(s=>s.earned&&!p.badges[s.k]).map(s=>s.k);
+   st.forEach(s=>{if(s.earned)p.badges[s.k]=true});S.gain={nw,st};
    try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
-  try{const l=lbGet();l.push({id:S.id,name:S.name,dept:S.dept,s:S.score,t:S.spent});localStorage.setItem(LBK,JSON.stringify(l.slice(-300)))}catch(e){}
-  try{localStorage.removeItem('torilab-quiz-draft');const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');h.push({d:new Date().toISOString(),s:S.score,t:S.spent});localStorage.setItem('torilab-quiz-hist',JSON.stringify(h.slice(-20)))}catch(e){}
-  $('#pill').textContent='結果';$('#timer').classList.add('hide');
-  $('#seqnote').classList.add('hide');$('#legend').innerHTML='<span style="--c:1"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>正解</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bad);margin-right:6px"></i>不正解</span>';
+  if(!PR())try{const l=lbGet();l.push({id:S.id,name:S.name,dept:S.dept,s:S.score,t:S.spent});localStorage.setItem(LBK,JSON.stringify(l.slice(-300)))}catch(e){}
+  try{localStorage.removeItem('torilab-quiz-draft');if(PR())throw 0;const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');h.push({d:new Date().toISOString(),s:S.score,t:S.spent});localStorage.setItem('torilab-quiz-hist',JSON.stringify(h.slice(-20)))}catch(e){}
+  $('#pill').textContent=PR()?'演習結果':'結果';$('#timer').classList.add('hide');
+  $('#seqnote').classList.add('hide');if(REVEAL())$('#legend').innerHTML='<span style="--c:1"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>正解</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bad);margin-right:6px"></i>不正解</span>';
   S.i=0;renderResult();scrollTo({top:0});
 }
 function renderResult(){
-  const pts=S.score*4,pass=S.score>=PASS,tier=TIERS.find(t=>pts>=t[0]&&pts<=t[1])||TIERS[2];
+  const pts=S.score*4,pass=S.score>=PASS,tier=TIERS.find(t=>pts>=t[0]&&pts<=t[1])||TIERS[2],pr=PR();
   const sec=Object.keys(SECTIONS).map(k=>{const ix=S.qs.map((q,i)=>q.sec===k?i:-1).filter(i=>i>=0);const ok=ix.filter(isRight).length;return{k,ok,n:ix.length}});
   const worst=[...sec].sort((a,b)=>a.ok/a.n-b.ok/b.n)[0];
-  $('#view').innerHTML=`<div class="card"><div class="result"><div class="ring" style="--p:${pts};--c:${pass?'var(--ok)':'var(--bad)'}"><div><b>${S.score}/25</b><span>${pts}/100点</span></div></div>
-  <div><span class="verdict ${pass?'pass':'fail'}">${tier[2]}</span><h1 style="font-size:38px">${pass?'テストに合格しました。':'正答数が20/25問に達していません。'}</h1>
-  <p style="margin-top:10px">${tier[3]}。解答時間 ${fmt(S.spent)}${S.auto?'（時間切れのため自動提出）':''}。</p>
-  <p class="note" style="margin-top:6px">最も補強が必要なステージ：ステージ${worst.k} · ${SECTIONS[worst.k]}（${worst.ok}/${worst.n}問正解）</p></div></div></div>
-  <div class="card" style="margin-top:16px"><h2>ステージ別の結果</h2><div class="secbars">${sec.map(s=>`<div class="row"><span>ステージ${s.k} · ${SECTIONS[s.k]}</span><div class="bar"><i style="width:${s.ok/s.n*100}%;background:${s.ok/s.n>=.8?'var(--ok)':'var(--bad)'}"></i></div><b>${s.ok}/${s.n}</b></div>`).join('')}</div>
-  <h2 style="margin-top:28px">評価区分</h2><table class="tier"><tr><th>得点</th><th>評価</th><th>対応</th></tr>${TIERS.map(t=>`<tr class="${t===tier?'me':''}"><td>${t[0]===0?'60未満':t[0]+'〜'+t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')}</table>
-  <h2 style="margin-top:28px">バッジ</h2><div class="badges">${S.gain.st.map(s=>`<div class="bd ${s.earned?'on':'off'}">${S.gain.nw.includes(s.k)?'<span class="new">NEW</span>':''}<svg viewBox="0 0 64 64"><use href="#b-${s.k}"/></svg><b>${BNAME[s.k]}</b><span>ステージ${s.k} · ${s.ok}/${s.n}問正解</span></div>`).join('')}</div><p class="note" style="margin-top:8px">ステージ内の80%以上の問題に正解すると、そのステージのバッジを獲得できます。</p>
-  ${(()=>{const g=S.gain,li=lvOf(g.after),cur=LV[li],nx=LV[li+1];const pct=nx?(g.after-cur[0])/(nx[0]-cur[0])*100:100;return`<div class="xpbox"><div class="xprow"><div><small>今回の経験値</small><div class="big">+${g.gain} XP</div><small>正解${S.score}問 × 10${g.nw.length?` + 新バッジ${g.nw.length}個 × 25`:''}</small></div><div style="text-align:right"><small>レベル${li+1}</small><div style="font-size:22px;font-weight:800">${cur[1]}</div><small>累計 ${g.after} XP</small></div></div><div class="bar"><i style="width:${pct}%"></i></div><small>${nx?`レベル${li+2}（${nx[1]}）まであと${nx[0]-g.after} XPです。`:'最高レベルに到達しました。'}経験値は記録のためのもので、合否には影響しません。</small></div>`})()}
-  <div class="lbhead" style="margin-top:28px"><h2>全社ランキング</h2><span class="note" id="myrank"></span></div><div id="board"></div><div class="nav noprint"><div class="l"><button class="btn pri" id="rev">正答と解説を見る</button><button class="btn ghost" onclick="print()">印刷／PDF保存</button></div><button class="btn lime" id="again">もう一度受験</button></div></div>`;
-  $('#rev').onclick=()=>renderReview();$('#again').onclick=()=>location.reload();paintGrid();
-  $('#track').classList.remove('hide');S.played?trackFinal():startReplay();publishResult();
+  const head=`<div class="card"><div class="result"><div class="ring" style="--p:${pts};--c:${pass?'var(--ok)':'var(--bad)'}"><div><b>${S.score}/25</b><span>${pts}/100点</span></div></div>
+  <div><span class="verdict ${pass?'pass':'fail'}">${pr?'演習':tier[2]}</span><h1 style="font-size:38px">${pr?(pass?'演習で20/25問以上に正解しました。':'演習では正答数が20/25問に達していません。'):(pass?'テストに合格しました。':'正答数が20/25問に達していません。')}</h1>
+  <p style="margin-top:10px">${pr?'':tier[3]+'。'}解答時間 ${fmt(S.spent)}${S.auto?'（時間切れのため自動提出）':''}。</p>
+  ${pr?`<p class="note" style="margin-top:6px">最も補強が必要なステージ：ステージ${worst.k} · ${SECTIONS[worst.k]}（${worst.ok}/${worst.n}問正解）</p>`:''}</div></div></div>`;
+  const body=pr?`<div class="card" style="margin-top:16px"><h2>ステージ別の結果</h2><div class="secbars">${sec.map(s=>`<div class="row"><span>ステージ${s.k} · ${SECTIONS[s.k]}</span><div class="bar"><i style="width:${s.ok/s.n*100}%;background:${s.ok/s.n>=.8?'var(--ok)':'var(--bad)'}"></i></div><b>${s.ok}/${s.n}</b></div>`).join('')}</div>
+  <h2 style="margin-top:28px">バッジ</h2><div class="badges">${S.gain.st.map(s=>`<div class="bd ${s.earned?'on':'off'}">${S.gain.nw.includes(s.k)?'<span class="new">NEW</span>':''}<svg viewBox="0 0 64 64"><use href="#b-${s.k}"/></svg><b>${BNAME[s.k]}</b><span>ステージ${s.k} · ${s.ok}/${s.n}問正解</span></div>`).join('')}</div><p class="note" style="margin-top:8px">ステージ内の80%以上の問題に正解すると、そのステージのバッジを獲得できます。バッジは演習でのみ獲得できます。</p>
+  <div class="nav noprint"><div class="l"><button class="btn pri" id="rev">正答と解説を見る</button></div><button class="btn lime" id="again">もう一度演習する</button></div></div>`
+  :`<div class="card" style="margin-top:16px"><h2>評価区分</h2><table class="tier"><tr><th>得点</th><th>評価</th><th>対応</th></tr>${TIERS.map(t=>`<tr class="${t===tier?'me':''}"><td>${t[0]===0?'60未満':t[0]+'〜'+t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')}</table>
+  <div class="lbhead" style="margin-top:28px"><h2>全社ランキング</h2><span class="note" id="myrank"></span></div><div id="board"></div>
+  ${pass?'':'<p class="note" style="margin-top:16px">正式なテストでは合計点のみが表示されます。正答と解説は、20/25問以上に正解して合格した後に表示されます。</p>'}
+  <div class="nav noprint"><div class="l">${pass?'<button class="btn pri" id="rev">正答と解説を見る</button>':''}<button class="btn ghost" onclick="print()">印刷／PDF保存</button></div><button class="btn lime" id="again">もう一度受験</button></div></div>`;
+  $('#view').innerHTML=head+body;
+  if($('#rev'))$('#rev').onclick=()=>renderReview();
+  $('#again').onclick=()=>location.reload();paintGrid();
+  if(pr){$('#track').classList.remove('hide');S.played?trackFinal():startReplay()}else{$('#track').classList.add('hide');publishResult()}
 }
 let filter='all';
 function renderReview(){
+  if(!REVEAL())return renderResult();
   clearTimeout(S.rp);$('#track').classList.add('hide');
   const L='ABCDEF';
   const items=S.qs.map((q,i)=>({q,i,ok:isRight(i)})).filter(x=>filter==='all'||(filter==='wrong'?!x.ok:x.ok));
   $('#view').innerHTML=`<div class="card"><h2>正答と解説</h2><p class="note">複数選択問題は、正しい選択肢を過不足なく選んだ場合のみ正解となります。</p>
   <div class="filters"><button data-f="all" aria-pressed="${filter==='all'}">すべて（25）</button><button data-f="wrong" aria-pressed="${filter==='wrong'}">不正解（${25-S.score}）</button><button data-f="right" aria-pressed="${filter==='right'}">正解（${S.score}）</button><button id="back" class="noprint" style="margin-left:auto">← 結果に戻る</button></div>
-  ${items.map(({q,i,ok})=>`<article class="rv ${ok?'ok':'no'}" id="r${i}"><div class="qmeta"><span class="tag">問${i+1} · ステージ${q.sec}</span><span class="tag ${ok?'':'multi'}" style="${ok?'background:#eaf8ef':'background:#fdeeee'}">${ok?'正解':'不正解'}</span>${q.multi?'<span class="tag multi">複数選択</span>':''}</div>
+  ${items.map(({q,i,ok})=>`<article class="rv ${ok?'ok':'no'}" id="r${i}"><div class="qmeta"><span class="tag">問${i+1} · ${SECW()} ${q.sec}</span><span class="tag ${ok?'':'multi'}" style="${ok?'background:#eaf8ef':'background:#fdeeee'}">${ok?'正解':'不正解'}</span>${q.multi?'<span class="tag multi">複数選択</span>':''}</div>
   <h3>${esc(q.q)}</h3><div class="opts">${q.opts.map((o,k)=>{const sel=S.sel[i].includes(o[0]),cor=q.a.includes(o[0]);return`<div class="opt ${cor&&sel?'right':sel?'wrong':cor?'right miss':''}"><span class="k">${L[k]}</span><span>${esc(o[1])}${sel?' <b>（あなたの選択）</b>':''}${cor&&!sel?' <b>（正答）</b>':''}</span></div>`}).join('')}</div>
   ${S.sel[i].length?'':'<p class="note" style="margin-top:10px">この問題には回答していません。</p>'}
   <div class="expl">${esc(q.e)}<br><small>ISO/IEC 27002:2022 管理策：${esc(q.iso)}</small></div></article>`).join('')||'<p style="margin-top:16px">該当する問題はありません。</p>'}</div>`;
@@ -385,17 +391,18 @@ function intro(){
   <h1><em>情報セキュリティ</em>意識調査テスト</h1>
   <p>日常業務に関する25問のシナリオ問題で、リスクを見分けて正しい行動を選ぶ力を測ります。ISO/IEC 27001およびISO/IEC 27002:2022の人的管理策に準拠しています。</p>
   <div class="stats"><div class="stat"><b>25</b><span>問題数</span></div><div class="stat"><b>30′</b><span>制限時間</span></div><div class="stat"><b>20/25</b><span>合格に必要な正答数（80%）</span></div><div class="stat"><b>7</b><span>複数選択問題</span></div></div>
-  <div class="startrow"><div class="namebox"><label class="lbl" for="nm" style="color:var(--ink)">ランキングに表示する名前</label><input id="nm" maxlength="24" autocomplete="off" placeholder="任意の名前（例：スズメ）"><label class="lbl" for="dp" style="color:var(--ink);margin-top:8px">部署</label><select id="dp"><option value="">部署を選択</option>${DEPTS.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div><button class="btn pri" id="go" disabled>テストを開始 →</button></div></div>
-  <div class="card" style="margin-top:16px"><h2>4つの知識ステージ</h2><div class="sections" style="margin-top:14px"><div><b>A · 6問</b><span>詐欺・ソーシャルエンジニアリングの識別</span></div><div><b>B · 6問</b><span>アカウント・端末・リモートワーク</span></div><div><b>C · 7問</b><span>データの分類・共有・保護</span></div><div><b>D · 6問</b><span>オフィスセキュリティ・インシデント・報告</span></div></div>
+  <div class="startrow"><div class="namebox"><label class="lbl" for="nm" style="color:var(--ink)">ランキングに表示する名前</label><input id="nm" maxlength="24" autocomplete="off" placeholder="任意の名前（例：スズメ）"><label class="lbl" for="dp" style="color:var(--ink);margin-top:8px">部署</label><select id="dp"><option value="">部署を選択</option>${DEPTS.map(d=>`<option>${esc(d)}</option>`).join("")}</select></div><div class="gobtns"><button class="btn ghost" id="gop" disabled>演習する</button><button class="btn pri" id="go" disabled>テストを開始 →</button></div></div></div>
+  <div class="card" style="margin-top:16px"><h2>4つの知識パート</h2><div class="sections" style="margin-top:14px"><div><b>A · 6問</b><span>詐欺・ソーシャルエンジニアリングの識別</span></div><div><b>B · 6問</b><span>アカウント・端末・リモートワーク</span></div><div><b>C · 7問</b><span>データの分類・共有・保護</span></div><div><b>D · 6問</b><span>オフィスセキュリティ・インシデント・報告</span></div></div>
   <p class="note" style="margin-top:16px">各問4点です。複数選択問題は、正しい選択肢を過不足なく選んだ場合のみ得点となります。制限時間を過ぎると自動的に提出されます。問1から順に解答し、前の問題に戻って修正できます。選択肢の順序は受験ごとにランダムに並び替えられます。</p>
+  <p class="note" style="margin-top:8px">演習：4つのステージからなる「セキュリティフライト」、ステージ別のバッジがあり、毎回正答を確認できます。結果はランキングに反映されません。正式なテスト：合計点のみが表示され、正答と解説は20/25問以上に正解した場合に表示されます。</p>
   <div id="hist" class="note" style="margin-top:8px"></div></div>
   <div class="card" style="margin-top:16px"><div class="lbhead"><h2>全社ランキング</h2><span class="note" id="myrank"></span>${ENDPOINT?'':'<button class="linkbtn" id="lbclr">この端末のテストデータを削除</button>'}</div><div id="board"></div></div>`;
-  try{const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');const pg=progGet();if(h.length){const l=h[h.length-1];$('#hist').textContent=`この端末での前回の結果：${l.s}/25（${l.s*4}点）。レベル${lvOf(pg.xp)+1} · ${LV[lvOf(pg.xp)][1]} · ${pg.xp} XP · バッジ${Object.keys(pg.badges).length}/4`}}catch(e){}
-  const nm=$('#nm'),go=$('#go'),dp=$('#dp');
+  try{const h=JSON.parse(localStorage.getItem('torilab-quiz-hist')||'[]');const pg=progGet();if(h.length){const l=h[h.length-1];$('#hist').textContent=`この端末での前回のテスト結果：${l.s}/25（${l.s*4}点）。演習バッジ：${Object.keys(pg.badges).length}/4`}}catch(e){}
+  const nm=$('#nm'),go=$('#go'),gop=$('#gop'),dp=$('#dp');
   try{nm.value=localStorage.getItem('torilab-quiz-name')||'';dp.value=localStorage.getItem('torilab-quiz-dept')||''}catch(e){}
-  const chk=()=>{go.disabled=!nm.value.trim()||!dp.value};chk();nm.oninput=chk;dp.onchange=chk;
-  const start=()=>{const n=nm.value.trim().replace(/\s+/g,' ');if(!n){nm.focus();return}if(!dp.value){dp.focus();return}try{localStorage.setItem('torilab-quiz-name',n);localStorage.setItem('torilab-quiz-dept',dp.value)}catch(e){}$('.shell').style.gridTemplateColumns='';newAttempt(n,dp.value)};
-  go.onclick=start;nm.onkeydown=e=>{if(e.key==='Enter')start()};
+  const chk=()=>{go.disabled=gop.disabled=!nm.value.trim()||!dp.value};chk();nm.oninput=chk;dp.onchange=chk;
+  const start=(mode='test')=>{const n=nm.value.trim().replace(/\s+/g,' ');if(!n){nm.focus();return}if(!dp.value){dp.focus();return}try{localStorage.setItem('torilab-quiz-name',n);localStorage.setItem('torilab-quiz-dept',dp.value)}catch(e){}$('.shell').style.gridTemplateColumns='';newAttempt(n,dp.value,mode)};
+  go.onclick=()=>start('test');gop.onclick=()=>start('practice');nm.onkeydown=e=>{if(e.key==='Enter')start('test')};
   renderBoard('');
   if($('#lbclr'))$('#lbclr').onclick=async()=>{if(!lbGet().length)return;if(await ask('ランキングを削除しますか？','このブラウザに保存されたテスト結果はすべて削除され、元に戻せません。','削除','残す')){localStorage.removeItem(LBK);intro()}};
 }
